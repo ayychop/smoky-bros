@@ -17,7 +17,7 @@ const LINKS = [
 ]
 
 const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun'
-const linkBase = `relative py-1 before:absolute before:-inset-x-3 before:-inset-y-3 before:content-[''] text-xs font-semibold uppercase tracking-[0.24em] text-white/80 transition-colors duration-200 hover:text-sun ${focusRing}`
+const linkBase = `relative py-1 before:absolute before:-inset-x-3 before:-inset-y-3 before:content-[''] font-cond text-[0.95rem] font-semibold uppercase tracking-[0.3em] text-white/80 transition-colors duration-200 hover:text-sun ${focusRing}`
 
 function DesktopLink({ link }) {
   // Room is tight on a tablet, so the sauce joins the bar on wider screens (the menu card and the bag cover the rest)
@@ -78,7 +78,7 @@ export default function Navbar() {
     <>
       {/* Framer owns the transform, so the horizontal centring lives in x rather than a translate class */}
       <motion.header
-        className="fixed inset-x-0 top-4 z-50 mx-auto flex w-[calc(100%-2rem)] max-w-5xl sm:w-[calc(100%-3rem)] items-center justify-between rounded-full border border-white/15 bg-ink/75 py-1.5 pl-3 pr-2.5 shadow-sticker backdrop-blur-xl sm:pl-4 sm:pr-3"
+        className="fixed inset-x-0 top-4 z-50 mx-auto flex w-[calc(100%-2rem)] max-w-5xl sm:w-[calc(100%-3rem)] items-center justify-between rounded-full border border-white/15 bg-ink/80 py-1.5 pl-3 pr-2.5 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.09),0_0_0_1px_rgba(255,183,3,0.07)] backdrop-blur-xl sm:pl-4 sm:pr-3"
         initial={{ opacity: 0, y: -24 }}
         animate={{ opacity: ready ? 1 : 0, y: !ready ? -24 : hidden && !open ? -130 : 0 }}
         transition={{ duration: 0.7, delay: ready && !hidden ? 0.2 : 0, ease: EASE_OUT_EXPO }}
@@ -92,7 +92,17 @@ export default function Navbar() {
             </span>
             <span aria-hidden="true" className="nav-gleam-ring pointer-events-none absolute inset-[2%] rounded-full" />
           </span>
-          <span className="whitespace-nowrap font-display text-[0.66rem] tracking-[0.04em] text-white min-[380px]:text-[0.72rem] min-[380px]:tracking-[0.06em] min-[400px]:text-sm min-[400px]:tracking-[0.1em] sm:text-base sm:tracking-[0.12em] md:text-sm lg:text-lg">SMOKY BROS BBQ</span>
+          <span className="flex flex-col leading-none">
+            <span className="whitespace-nowrap font-display text-[0.72rem] font-semibold tracking-[0.14em] text-white transition-colors min-[380px]:text-[0.8rem] min-[380px]:tracking-[0.2em] duration-300 group-hover:text-sun min-[400px]:text-[0.95rem] md:text-[0.95rem] lg:text-[1.2rem] lg:tracking-[0.24em]">SMOKY BROS</span>
+            <span className="font-cond mt-1.5 flex items-center gap-2 whitespace-nowrap text-[0.58rem] font-semibold tracking-[0.5em] text-sun min-[400px]:text-[0.62rem] lg:text-[0.7rem]">
+              <span aria-hidden="true" className="h-px w-3 bg-sun/70 lg:w-4" />
+              BBQ
+              <span className="hidden items-center gap-2 sm:flex md:hidden lg:flex">
+                <span aria-hidden="true" className="h-[3px] w-[3px] rotate-45 bg-sun/70" />
+                MAIDENHEAD
+              </span>
+            </span>
+          </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 md:flex lg:gap-9">
@@ -106,7 +116,7 @@ export default function Navbar() {
           <MagneticButton>
             <Link
               to="/book"
-              className={`inline-flex items-center justify-center whitespace-nowrap rounded-full bg-chili px-3 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-flame sm:px-6 sm:text-xs ${focusRing}`}
+              className={`inline-flex items-center justify-center whitespace-nowrap font-cond rounded-full bg-chili px-4 py-2 text-[0.85rem] font-bold uppercase tracking-[0.22em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_0_0_1px_rgba(255,183,3,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-flame sm:px-7 sm:text-[0.95rem] ${focusRing}`}
             >
               Book Event
             </Link>
