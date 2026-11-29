@@ -21,8 +21,13 @@ export default function BootLoader() {
   useEffect(() => {
     if (!BOOT_PLAYS) return undefined
 
-    const timer = window.setTimeout(finishBoot, BOOT_WIPE_AT * 1000)
-    const skip = () => finishBoot()
+    // The page is locked while the intro plays and must unlock the moment it ends, or touch scrolling stays dead
+    const finish = () => {
+      finishBoot()
+      document.body.style.overflow = ''
+    }
+    const timer = window.setTimeout(finish, BOOT_WIPE_AT * 1000)
+    const skip = () => finish()
     window.addEventListener('keydown', skip)
     window.addEventListener('pointerdown', skip)
     document.body.style.overflow = 'hidden'
