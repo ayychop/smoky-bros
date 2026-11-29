@@ -48,7 +48,7 @@ export default function Footer() {
             </a>
           </MagneticButton>
         </div>
-        <p className="mt-10 text-sm text-white/40">© {year} Smoky Bros BBQ. All rights reserved</p>
+        <p className="mt-10 text-sm text-white/40">© {year} Smoky Bros BBQ, all rights reserved</p>
         </div>
       </div>
       <Link

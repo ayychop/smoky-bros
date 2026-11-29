@@ -20,22 +20,22 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/smokybrosuk/'
 export const MENU_ITEMS = [
   {
     name: 'Smoked Brisket',
-    note: 'Low and slow over live fire, dark bark outside, tender through the middle.',
+    note: 'Low and slow over live fire, dark bark outside, tender through the middle',
     Icon: Beef,
   },
   {
     name: 'Ember Wings',
-    note: 'Kissed by the fire and glazed, finished hot so they land sticky and loud.',
+    note: 'Kissed by the fire and glazed, finished hot so they land sticky and loud',
     Icon: Drumstick,
   },
   {
     name: 'Charred Corn',
-    note: 'Blistered on the grill and brushed with smoked butter.',
+    note: 'Blistered on the grill and brushed with smoked butter',
     Icon: Wheat,
   },
   {
     name: 'House Slaw',
-    note: 'Cool, sharp and crunchy, built to cut straight through the smoke.',
+    note: 'Cool, sharp and crunchy, built to cut straight through the smoke',
     Icon: Salad,
   },
 ]
@@ -92,17 +92,17 @@ export const SHOWCASE = [
 
 // The house rules, in the spirit of a place that makes you feel at home the moment you walk in
 export const BRO_CODE = [
-  { index: 'One', Icon: Flame, title: 'Low and slow, always', copy: 'Good smoke takes the time it takes. We never rush the fire and you will taste why.' },
-  { index: 'Two', Icon: Utensils, title: 'Nobody leaves hungry', copy: 'Seconds are practically mandatory, and we plan the portions so everyone goes home happy.' },
-  { index: 'Three', Icon: Droplets, title: 'The sauce is shared', copy: 'Pass it down the table, dip everything and never ask who made the last of it.' },
-  { index: 'Four', Icon: Users, title: 'Everyone is welcome at the fire', copy: 'Big kids, little kids and grown ups all get a seat. Strangers turn into friends around good food.' },
+  { index: 'One', Icon: Flame, title: 'Low and slow, always', copy: 'Good smoke takes the time it takes, we never rush the fire and you will taste why' },
+  { index: 'Two', Icon: Utensils, title: 'Nobody leaves hungry', copy: 'Seconds are practically mandatory, and we plan the portions so everyone goes home happy' },
+  { index: 'Three', Icon: Droplets, title: 'The sauce is shared', copy: 'Pass it down the table, dip everything and never ask who made the last of it' },
+  { index: 'Four', Icon: Users, title: 'Everyone is welcome at the fire', copy: 'Big kids, little kids and grown ups all get a seat, strangers turn into friends around good food' },
 ]
 
 export const EVENT_TYPES = [
-  { id: 'private', label: 'Private Party', blurb: 'Birthdays, garden parties and milestone nights.', Icon: PartyPopper },
-  { id: 'celebration', label: 'Wedding or Celebration', blurb: 'The big day, fed properly.', Icon: Heart },
-  { id: 'corporate', label: 'Corporate', blurb: 'Team days, launches and client evenings.', Icon: Briefcase },
-  { id: 'street', label: 'Street Food Pop Up', blurb: 'Stacks served hot, built for the queue.', Icon: Store },
+  { id: 'private', label: 'Private Party', blurb: 'Birthdays, garden parties and milestone nights', Icon: PartyPopper },
+  { id: 'celebration', label: 'Wedding or Celebration', blurb: 'The big day, fed properly', Icon: Heart },
+  { id: 'corporate', label: 'Corporate', blurb: 'Team days, launches and client evenings', Icon: Briefcase },
+  { id: 'street', label: 'Street Food Pop Up', blurb: 'Stacks served hot, built for the queue', Icon: Store },
 ]
 
 export const SERVICES = [
@@ -111,7 +111,7 @@ export const SERVICES = [
     index: '01',
     title: 'Private Catering',
     tagline: 'BBQ cooked over fire for private events across Maidenhead and Berkshire',
-    copy: 'We bring the fire to you. Smoked, grilled and glazed on site, with a menu shaped around your guests and your night.',
+    copy: 'We bring the fire to you, smoked, grilled and glazed on site with a menu shaped around your guests and your night',
     includes: [
       'Cooking over live fire at your venue',
       'A menu built around your guest list',
@@ -127,7 +127,7 @@ export const SERVICES = [
     index: '02',
     title: 'Street Food',
     tagline: 'BBQ stacks, built for the queue and served hot',
-    copy: 'Pop ups, markets, launches and venue nights. A tight, loud menu that moves fast and tastes like it took all day.',
+    copy: 'Pop ups, markets, launches and venue nights, a tight loud menu that moves fast and tastes like it took all day',
     includes: [
       'Signature stacks and sides to order',
       'Ready for the queue, fast service',
@@ -143,7 +143,7 @@ export const SERVICES = [
     index: '03',
     title: 'Partnerships',
     tagline: 'DM for partnerships',
-    copy: 'Brand activations, venue residencies and collaborations with partners who care about flavour as much as we do.',
+    copy: 'Brand activations, venue residencies and collaborations with partners who care about flavour as much as we do',
     includes: [
       'Brand and venue collaborations',
       'Residencies and recurring nights',
@@ -157,27 +157,27 @@ export const SERVICES = [
 ]
 
 export const PROCESS = [
-  { index: '01', title: 'Enquire', copy: 'Tell us about the event. A few details is plenty to start.' },
-  { index: '02', title: 'Shape the menu', copy: 'We build the menu around your guests, your space and your appetite.' },
-  { index: '03', title: 'Lock the date', copy: 'Confirm the booking and the fire is yours. Bookings are open for 2027.' },
-  { index: '04', title: 'We bring the fire', copy: 'We arrive, light up and cook. You enjoy your own event.' },
+  { index: '01', title: 'Enquire', copy: 'Tell us about the event, a few details is plenty to start' },
+  { index: '02', title: 'Shape the menu', copy: 'We build the menu around your guests, your space and your appetite' },
+  { index: '03', title: 'Lock the date', copy: 'Confirm the booking and the fire is yours, bookings are open for 2027' },
+  { index: '04', title: 'We bring the fire', copy: 'We arrive, light up and cook while you enjoy your own event' },
 ]
 
 export const FAQS = [
   {
     q: 'How far ahead should I book?',
-    a: 'Bookings are open for 2027. Popular dates go first, so the earlier you enquire the better.',
+    a: 'Bookings are open for 2027, popular dates go first so the earlier you enquire the better',
   },
   {
     q: 'Do you cater for dietary requirements?',
-    a: 'Yes. Tell us what your guests need when you enquire and we will shape the menu around it.',
+    a: 'Yes, tell us what your guests need when you enquire and we will shape the menu around it',
   },
   {
     q: 'Where do you cook?',
-    a: 'We are based in Maidenhead and serve private events across Berkshire. Further afield, just ask.',
+    a: 'We are based in Maidenhead and serve private events across Berkshire, and further afield just ask',
   },
   {
     q: 'What is the quickest way to reach you?',
-    a: `Send us a DM on Instagram at ${INSTAGRAM_HANDLE}, or use the enquiry form and we will come back to you.`,
+    a: `Send us a DM on Instagram at ${INSTAGRAM_HANDLE}, or use the enquiry form and we will come back to you`,
   },
 ]

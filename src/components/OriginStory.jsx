@@ -82,8 +82,8 @@ export default function OriginStory() {
             animate={show ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, y: 0 } : undefined}
             transition={{ duration: 1.1, delay: 0.5, ease: EASE_OUT_EXPO }}
           >
-            We grew up around the fire, watching our parents, true BBQ veterans, keep a table full of friends and family. Smoky Bros BBQ
-            is that heritage, brought on the road to yours.
+            We grew up around the fire, watching our parents, true BBQ veterans, keep a table full of friends and family, Smoky Bros BBQ
+            is that heritage, brought on the road to yours
           </motion.p>
           <motion.div whileTap={{ scale: 0.95 }} className="mt-8 inline-block">
             <Link

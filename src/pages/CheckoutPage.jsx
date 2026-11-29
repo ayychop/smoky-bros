@@ -169,7 +169,7 @@ export default function CheckoutPage() {
                     <div className="rounded-2xl border border-dashed border-ink/50 bg-white/60 px-6 py-7">
                       <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-chili">Example checkout</p>
                       <p className="mt-3 text-base font-medium leading-relaxed text-ink/80">
-                        Card payments are connected when the shop goes live. Until then nothing is charged, and please do not type card details anywhere on this page
+                        Card payments are connected when the shop goes live, until then nothing is charged, and please do not type card details anywhere on this page
                       </p>
                     </div>
                   </fieldset>

@@ -12,7 +12,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         hint="Not sure which fits? Just ask"
         title="Built around the fire"
-        copy="Private catering, street food and partnerships. Cooked over live fire in Maidenhead and across Berkshire."
+        copy="Private catering, street food and partnerships, cooked over live fire in Maidenhead and across Berkshire"
       />
       <div className="paper space-y-20 pb-20 pt-12 md:space-y-28 md:pt-16">
         {SERVICES.map((service, index) => (

@@ -40,10 +40,10 @@ const EMPTY = {
 
 function validate(step, data) {
   const errors = {}
-  if (step === 0 && !data.type) errors.type = 'Choose the kind of event so we can shape the menu.'
+  if (step === 0 && !data.type) errors.type = 'Choose the kind of event so we can shape the menu'
   if (step === 1) {
-    if (!data.date) errors.date = 'Pick a date. Greyed out days are unavailable.'
-    if (data.guests < MIN_GUESTS) errors.guests = `We cater from ${MIN_GUESTS} guests.`
+    if (!data.date) errors.date = 'Pick a date, greyed out days are unavailable'
+    if (data.guests < MIN_GUESTS) errors.guests = `We cater from ${MIN_GUESTS} guests`
     if (!data.venue.trim()) errors.venue = 'Add a venue name or postcode.'
   }
   if (step === 2 && data.menu.length === 0) errors.menu = 'Choose at least one signature to build around.'
@@ -249,9 +249,9 @@ export default function BookingWizard() {
           reference={reference}
           title="Request received"
           lines={[
-            `${type?.label ?? 'Your event'} for ${data.guests} guests on ${formatLongDate(data.date)}.`,
-            `We will be in touch at ${data.email.trim()} to shape the menu and confirm your date.`,
-            'For the fastest reply, send us a DM on Instagram.',
+            `${type?.label ?? 'Your event'} for ${data.guests} guests on ${formatLongDate(data.date)}`,
+            `We will be in touch at ${data.email.trim()} to shape the menu and confirm your date`,
+            'For the fastest reply, send us a DM on Instagram',
           ]}
         />
       </section>
@@ -300,8 +300,8 @@ export default function BookingWizard() {
                       error={errors.venue}
                       required
                       autoComplete="off"
-                      placeholder="e.g. SL6, Maidenhead"
-                      hint="We cook across Maidenhead and Berkshire."
+                      placeholder="SL6, Maidenhead"
+                      hint="We cook across Maidenhead and Berkshire"
                     />
                   </>
                 )}
@@ -352,7 +352,7 @@ export default function BookingWizard() {
                       error={errors.phone}
                       autoComplete="tel"
                       inputMode="tel"
-                      hint="Optional, but handy for quick questions."
+                      hint="Optional, but handy for quick questions"
                     />
                     <Field
                       label="Anything else"

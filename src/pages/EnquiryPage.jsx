@@ -15,7 +15,7 @@ export default function EnquiryPage() {
         eyebrow="Enquiries"
         hint="Prefer Instagram? DM us"
         title="Let's talk fire"
-        copy="Private catering, street food or a partnership. Send a message, or slide into our DMs."
+        copy="Private catering, street food or a partnership, send a message or slide into our DMs"
       />
 
       <div className="paper pb-20 pt-12">

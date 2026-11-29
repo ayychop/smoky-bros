@@ -81,7 +81,7 @@ export default function SauceProduct() {
             <div className="absolute inset-x-[10%] bottom-[9%] top-[14%] md:top-[6%]">
               <Model3D
                 src={bottleModel}
-                alt="A bottle of Bros BBQ Sauce. Drag to turn it."
+                alt="A bottle of Bros BBQ Sauce, drag to turn it"
                 className="h-full w-full"
                 fallback={<SauceBottle eager className="h-full w-auto" />}
                 orbit="0deg 84deg auto"

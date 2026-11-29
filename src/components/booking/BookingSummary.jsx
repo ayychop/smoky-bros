@@ -2,11 +2,11 @@ import { EVENT_TYPES, MENU_ITEMS } from '../../data/site'
 import { formatLongDate } from '../../lib/dates'
 
 function estimateFor(data) {
-  if (data.type === 'street') return { label: 'Bespoke Quotes', detail: 'We will quote your pop up once we know the format.' }
-  if (!data.type) return { label: 'Bespoke Quotes', detail: 'Every event is priced around your guests and your menu.' }
+  if (data.type === 'street') return { label: 'Bespoke Quotes', detail: 'We will quote your pop up once we know the format' }
+  if (!data.type) return { label: 'Bespoke Quotes', detail: 'Every event is priced around your guests and your menu' }
   return {
     label: 'Bespoke Quotes',
-    detail: `Cooked around ${data.guests} guests. Your personal quote follows your request.`,
+    detail: `Cooked around ${data.guests} guests, your personal quote follows your request`,
   }
 }
 

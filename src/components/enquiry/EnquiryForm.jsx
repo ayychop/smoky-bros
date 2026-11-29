@@ -7,17 +7,17 @@ import Field from '../forms/Field'
 import MagneticButton from '../MagneticButton'
 
 const TOPICS = [
-  { id: 'private', label: 'Private catering', blurb: 'An event at home or a venue.', Icon: Flame },
+  { id: 'private', label: 'Private catering', blurb: 'An event at home or a venue', Icon: Flame },
   { id: 'street', label: 'Street food', blurb: 'Pop ups, markets and launches', Icon: Store },
-  { id: 'partnership', label: 'Partnership', blurb: 'Collabs, residencies, brands.', Icon: Handshake },
-  { id: 'other', label: 'Something else', blurb: 'Questions, ideas, anything.', Icon: MessageCircle },
+  { id: 'partnership', label: 'Partnership', blurb: 'Collabs, residencies, brands', Icon: Handshake },
+  { id: 'other', label: 'Something else', blurb: 'Questions, ideas, anything', Icon: MessageCircle },
 ]
 
 const EMPTY = { topic: '', name: '', email: '', phone: '', message: '' }
 
 function validate(data) {
   const errors = {}
-  if (!data.topic) errors.topic = 'Choose what this is about.'
+  if (!data.topic) errors.topic = 'Choose what this is about'
   if (!data.name.trim()) errors.name = 'Tell us your name.'
   if (!/^\S+@\S+\.\S+$/.test(data.email.trim())) errors.email = 'Enter a valid email address.'
   if (data.phone.trim() && data.phone.replace(/\D/g, '').length < 7) errors.phone = 'That number looks too short.'
@@ -61,7 +61,7 @@ export default function EnquiryForm() {
         lines={[
           `Thanks ${data.name.trim().split(' ')[0]}, we have your enquiry.`,
           `We will reply to ${data.email.trim()} as soon as we can.`,
-          'For the fastest reply, send us a DM on Instagram.',
+          'For the fastest reply, send us a DM on Instagram',
         ]}
       />
     )
@@ -93,7 +93,7 @@ export default function EnquiryForm() {
         error={errors.phone}
         autoComplete="tel"
         inputMode="tel"
-        hint="Optional."
+        hint="Optional"
       />
       <Field
         label="Message"

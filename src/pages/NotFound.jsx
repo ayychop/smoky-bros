@@ -6,7 +6,7 @@ import PageHeader from '../components/PageHeader'
 export default function NotFound() {
   return (
     <>
-      <PageHeader hint="Lost? Head back home" eyebrow="404" title="This one went up in smoke" copy="The page you wanted is not here. The fire is, though." />
+      <PageHeader hint="Lost? Head back home" eyebrow="404" title="This one went up in smoke" copy="The page you wanted is not here, the fire is though" />
       <div className="relative flex flex-col items-center bg-ink px-6 pb-24 pt-6">
         <FlameBro alive className="h-56 w-auto" />
         <div className="mt-10">

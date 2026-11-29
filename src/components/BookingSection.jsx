@@ -61,7 +61,7 @@ export default function BookingSection() {
           </h2>
           <p className="mt-6 font-display text-2xl leading-tight text-sun md:text-4xl">Let&apos;s make your event legendary</p>
           <p className="font-lead mt-6 max-w-md text-[1.4rem] leading-[1.4] text-white/85">
-            Tell us a little about the day and we will come back with a menu, a plan and a warm welcome.
+            Tell us a little about the day and we will come back with a menu, a plan and a warm welcome
           </p>
           <div className="mt-7 flex items-center gap-4">
             <Link
@@ -90,7 +90,7 @@ export default function BookingSection() {
               </span>
               <h3 className="mt-6 font-display text-3xl text-ink">Thanks {sent.name}, you are on the list</h3>
               <p className="mt-4 max-w-sm text-ink/70">
-                Your reference is <span className="rounded bg-ink px-2 py-0.5 font-semibold text-sun">{sent.reference}</span>. The Bros will be in touch soon to talk menus and dates.
+                Your reference is <span className="rounded bg-ink px-2 py-0.5 font-semibold text-sun">{sent.reference}</span>, the Bros will be in touch soon to talk menus and dates
               </p>
               <button
                 type="button"
