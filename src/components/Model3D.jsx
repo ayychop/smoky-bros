@@ -34,18 +34,15 @@ export default function Model3D({
     const element = wrap.current
     if (!element || typeof IntersectionObserver === 'undefined') return undefined
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setNear(true)
-          observer.disconnect()
-        }
-      },
+      ([entry]) => setNear(entry.isIntersecting),
       { rootMargin: '600px' },
     )
     observer.observe(element)
     return () => observer.disconnect()
   }, [])
 
+  // The 3D view only lives while it is near the screen. Scrolled well away it is removed, which frees its graphics
+  // memory (phones drop pages and blank things out when it piles up), and the still takes over until it is near again.
   useEffect(() => {
     if (!near) return undefined
     let live = true
@@ -55,15 +52,20 @@ export default function Model3D({
     }
   }, [near])
 
-  // Hide the still once the model has loaded and drawn
+  const showViewer = near && loaded
+
+  // Hide the still once the model has loaded and drawn. When the viewer goes away the still comes straight back.
   useEffect(() => {
     const element = model.current
-    if (!loaded || !element) return undefined
+    if (!showViewer || !element) return undefined
     const onLoad = () => setReady(true)
     element.addEventListener('load', onLoad)
     if (element.loaded) onLoad()
-    return () => element.removeEventListener('load', onLoad)
-  }, [loaded])
+    return () => {
+      element.removeEventListener('load', onLoad)
+      setReady(false)
+    }
+  }, [showViewer])
 
   const attributes = {
     src,
@@ -89,7 +91,7 @@ export default function Model3D({
       <div className={`absolute inset-0 flex items-end justify-center transition-opacity duration-700 ${ready ? 'opacity-0' : 'opacity-100'}`} aria-hidden={ready}>
         {fallback}
       </div>
-      {loaded ? (
+      {showViewer ? (
         <model-viewer
           ref={model}
           {...attributes}
