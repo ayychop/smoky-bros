@@ -4,6 +4,8 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import BootLoader from './components/BootLoader'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
+import CartProvider from './components/shop/CartProvider'
+import CartDrawer, { BasketFab } from './components/shop/CartDrawer'
 import PageTransition from './components/PageTransition'
 import ScrollManager from './components/ScrollManager'
 import { useLenis } from './lib/lenis'
@@ -13,6 +15,8 @@ import Home from './pages/Home'
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
 const BookPage = lazy(() => import('./pages/BookPage'))
 const BrandBoard = lazy(() => import('./components/BrandBoard'))
+const SauceProduct = lazy(() => import('./pages/SauceProduct'))
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'))
 const EnquiryPage = lazy(() => import('./pages/EnquiryPage'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -41,12 +45,16 @@ function AppShell() {
           <Route path="/" element={<PageTransition><Home /></PageTransition>} />
           <Route path="/services" element={<Page><ServicesPage /></Page>} />
           <Route path="/book" element={<Page><BookPage /></Page>} />
+          <Route path="/sauce" element={<Page><SauceProduct /></Page>} />
+          <Route path="/checkout" element={<Page><CheckoutPage /></Page>} />
           <Route path="/enquiry" element={<Page><EnquiryPage /></Page>} />
           <Route path="/brand" element={<Page><BrandBoard /></Page>} />
           <Route path="*" element={<Page><NotFound /></Page>} />
         </Routes>
       </AnimatePresence>
       {!isDeck && <Footer />}
+      {!isDeck && <CartDrawer />}
+      {!isDeck && <BasketFab />}
     </MotionConfig>
   )
 }
@@ -54,7 +62,9 @@ function AppShell() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AppShell />
+      <CartProvider>
+        <AppShell />
+      </CartProvider>
     </BrowserRouter>
   )
 }

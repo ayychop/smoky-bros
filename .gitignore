@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local source pack (factory files, 3D models, ad campaign), far too large for git
+Smoky Bros Pack/

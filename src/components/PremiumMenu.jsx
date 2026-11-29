@@ -1,17 +1,20 @@
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight, Flame } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SHOWCASE } from '../data/site'
+import { HEATS, PRODUCT, money } from '../data/shop'
 import { EASE_OUT_EXPO } from '../easing'
 import { cn } from '../lib/cn'
 import { ExitSign } from './RoadSign'
+import bottleModel from '../assets/brand/models/sauce-bottle.glb?url'
+import Model3D from './Model3D'
 import SauceBottle from './SauceBottle'
 import Scallop from './Scallop'
 import FlameBro from './FlameBro'
 import Smoke from './Smoke'
 import usePauseOffscreen from '../lib/usePauseOffscreen'
 
-const MotionLink = motion.create(Link)
 
 // A card that tilts in 3D toward the pointer, with a warm light that follows it
 function TiltCard({ className, children, as: Tag = motion.div, ...rest }) {
@@ -87,16 +90,13 @@ function PhotoCard({ item, index }) {
   )
 }
 
-// The signature sauce: a solid 3D bottle on a turntable. It sways on its own, the whole card tilts
+// The signature sauce: the real bottle on a turntable. It spins on its own, the whole card tilts
 // toward the pointer, and every layer sits at its own depth so the parallax is real.
-const HEAT = [
-  { label: 'Mild', flames: 1 },
-  { label: 'Medium', flames: 2 },
-  { label: 'Hot', flames: 3 },
-]
 
 function SauceCard() {
   const paused = usePauseOffscreen()
+  // The heat chosen here carries over to the product page
+  const [heat, setHeat] = useState('medium')
   return (
     <motion.div
       className="flex min-h-[33rem] md:col-span-4 md:row-span-2 md:min-h-0"
@@ -105,45 +105,75 @@ function SauceCard() {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 1, delay: 0.16, ease: EASE_OUT_EXPO }}
     >
-      <TiltCard as={MotionLink} to="/enquiry" className="flex flex-1 rounded-2xl" aria-label="Bros BBQ Sauce, ask about the sauce">
+      <TiltCard className="flex flex-1 rounded-2xl">
         <div className="absolute inset-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[#2A110B] via-[#160D0A] to-ink">
           <div className="absolute -right-[8%] top-1/2 h-[120%] w-[70%] -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(200,54,10,0.5),rgba(200,54,10,0.16)_55%,transparent)]" />
           <Smoke tone="dark" plumes={2} wisps={3} className="!-z-0" />
         </div>
 
-        <div className="relative grid w-full items-center gap-2 p-6 [transform-style:preserve-3d] md:grid-cols-[1.05fr_1fr] md:p-8">
+        {/* The whole card is one link to the product page. The heat chips sit above it and pick the heat first. */}
+        <Link
+          to={`/sauce?heat=${heat}`}
+          aria-label="Bros BBQ Sauce, shop the sauce"
+          className="absolute inset-0 z-0 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-sun"
+        />
+
+        <div className="pointer-events-none relative grid w-full items-center gap-2 p-6 [transform-style:preserve-3d] md:grid-cols-[1.05fr_1fr] md:p-8">
           <div style={{ transform: 'translateZ(40px)' }}>
             <ExitSign exit="03" className="text-white">
               The Sauce
             </ExitSign>
             <h3 className="mt-4 font-display text-3xl leading-tight text-white md:text-5xl">Bros BBQ Sauce</h3>
             <p className="mt-3 max-w-sm text-balance text-base leading-relaxed text-white/70">Sweet, smoky or spicy. Pick your heat, then put it on everything</p>
-            <ul aria-label="Heat levels" className="mt-5 flex flex-wrap gap-2.5">
-              {HEAT.map((level) => (
-                <li key={level.label} className="flex items-center gap-1.5 rounded-full border border-white/25 px-3 py-1">
-                  <span className="flex" aria-hidden="true">
-                    {Array.from({ length: level.flames }).map((_, i) => (
-                      <Flame key={i} size={14} className="-mr-0.5 fill-sun text-sun" strokeWidth={1.5} />
-                    ))}
-                  </span>
-                  <span className="font-cond text-xs tracking-[0.2em] text-white">{level.label}</span>
-                </li>
-              ))}
-            </ul>
-            <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-chili px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-ember transition-colors group-hover:bg-flame">
-              Ask about the sauce
+            <div role="radiogroup" aria-label="Choose your heat" className="pointer-events-auto mt-5 flex flex-wrap gap-2.5">
+              {HEATS.map((level) => {
+                const on = level.id === heat
+                return (
+                  <button
+                    key={level.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => setHeat(level.id)}
+                    className={cn(
+                      'relative z-10 flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun',
+                      on ? 'border-sun bg-sun/15 shadow-[0_0_24px_-6px_rgba(255,183,3,0.6)]' : 'border-white/25 hover:border-sun/60',
+                    )}
+                  >
+                    <span className="flex" aria-hidden="true">
+                      {Array.from({ length: level.flames }).map((_, i) => (
+                        <Flame key={i} size={14} className="-mr-0.5 fill-sun text-sun" strokeWidth={1.5} />
+                      ))}
+                    </span>
+                    <span className="font-cond text-xs tracking-[0.2em] text-white">{level.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <p className="mt-6 flex items-baseline gap-3">
+              <span className="font-display text-3xl tabular-nums text-white">{money(PRODUCT.price)}</span>
+              <span className="text-sm text-white/55">{PRODUCT.size} bottle</span>
+            </p>
+            <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-chili px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-ember transition-colors group-hover:bg-flame">
+              Shop the sauce
               <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </div>
 
-          {/* The stage: a turntable with the bottle turning on it */}
+          {/* The stage: a turntable with the 3D bottle turning on it */}
           <div ref={paused} className="relative flex h-[19rem] items-end justify-center [transform-style:preserve-3d] md:h-[30rem]" style={{ transform: 'translateZ(60px)' }}>
             <div aria-hidden="true" className="absolute bottom-3 h-12 w-56 rounded-[50%] border border-sun/70 bg-[radial-gradient(closest-side,rgba(200,54,10,0.35),rgba(200,54,10,0.05))] shadow-[0_0_40px_-4px_rgba(200,54,10,0.6)] md:w-72" />
             <div aria-hidden="true" className="absolute bottom-[1.1rem] h-7 w-40 rounded-[50%] bg-black/60 blur-[3px] md:w-52" />
-            {/* The turn is a CSS animation on a perspective transform, so it runs on the GPU and stops while off screen */}
-            <div className="turntable relative mb-9 h-60 will-change-transform md:h-[25rem]" style={{ transformStyle: 'preserve-3d' }}>
-              <SauceBottle depth={26} className="h-full" />
-            </div>
+            {/* The real bottle, a 3D model turning on the turntable. The viewer loads when the card nears the screen. */}
+            <Model3D
+              src={bottleModel}
+              alt="A bottle of Bros BBQ Sauce, turning"
+              className="mb-3 h-[17rem] w-56 md:mb-3.5 md:h-[27rem] md:w-80"
+              fallback={<SauceBottle className="mb-3 h-[88%] w-auto" />}
+              orbit="0deg 84deg auto"
+              fov="20deg"
+              speed="34deg"
+            />
           </div>
         </div>
       </TiltCard>

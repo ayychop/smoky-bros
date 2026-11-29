@@ -7,10 +7,12 @@ import { EASE_OUT_EXPO } from '../easing'
 import Logo from './Logo'
 import Smoke from './Smoke'
 import MagneticButton from './MagneticButton'
+import { BasketButton } from './shop/CartDrawer'
 
 const LINKS = [
   { label: 'Services', to: '/services' },
   { label: 'Menu', to: '/#menu' },
+  { label: 'Sauce', to: '/sauce', from: 'lg' },
   { label: 'Enquiries', to: '/enquiry' },
 ]
 
@@ -18,17 +20,19 @@ const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:o
 const linkBase = `relative py-1 before:absolute before:-inset-x-3 before:-inset-y-3 before:content-[''] text-xs font-semibold uppercase tracking-[0.24em] text-white/80 transition-colors duration-200 hover:text-sun ${focusRing}`
 
 function DesktopLink({ link }) {
+  // Room is tight on a tablet, so the sauce joins the bar on wider screens (the menu card and the bag cover the rest)
+  const hide = link.from === 'lg' ? 'hidden lg:block' : ''
   // The menu is an anchor on the home page, so it never gets a route-level active state
   if (link.to.includes('#')) {
     return (
-      <Link to={link.to} className={linkBase}>
+      <Link to={link.to} className={`${linkBase} ${hide}`}>
         {link.label}
       </Link>
     )
   }
 
   return (
-    <NavLink to={link.to} className={linkBase}>
+    <NavLink to={link.to} className={`${linkBase} ${hide}`}>
       {({ isActive }) => (
         <>
           {link.label}
@@ -88,7 +92,7 @@ export default function Navbar() {
             </span>
             <span aria-hidden="true" className="nav-gleam-ring pointer-events-none absolute inset-[2%] rounded-full" />
           </span>
-          <span className="whitespace-nowrap font-display text-[0.72rem] tracking-[0.06em] text-white min-[400px]:text-sm min-[400px]:tracking-[0.1em] sm:text-base sm:tracking-[0.12em] md:text-sm lg:text-lg">SMOKY BROS BBQ</span>
+          <span className="whitespace-nowrap font-display text-[0.66rem] tracking-[0.04em] text-white min-[380px]:text-[0.72rem] min-[380px]:tracking-[0.06em] min-[400px]:text-sm min-[400px]:tracking-[0.1em] sm:text-base sm:tracking-[0.12em] md:text-sm lg:text-lg">SMOKY BROS BBQ</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 md:flex lg:gap-9">
@@ -98,6 +102,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <BasketButton />
           <MagneticButton>
             <Link
               to="/book"

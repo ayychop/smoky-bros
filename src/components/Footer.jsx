@@ -21,6 +21,7 @@ export default function Footer() {
           {[
             { label: 'Services', to: '/services' },
             { label: 'Menu', to: '/#menu' },
+            { label: 'The sauce', to: '/sauce' },
             { label: 'Book an event', to: '/book' },
             { label: 'Enquiries', to: '/enquiry' },
           ].map((link) => (

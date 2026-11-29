@@ -536,21 +536,6 @@ p, li { text-wrap: pretty; }
   background: radial-gradient(closest-side, rgba(255, 201, 160, 0.9), rgba(255, 138, 77, 0.35) 50%, rgba(255, 106, 19, 0));
 }
 
-/* The sauce bottle on its turntable */
-@keyframes turntable {
-  0%,
-  100% {
-    transform: perspective(900px) translate3d(0, 0, 0) rotateY(-38deg);
-  }
-  50% {
-    transform: perspective(900px) translate3d(0, -8px, 0) rotateY(38deg);
-  }
-}
-
-.turntable {
-  animation: turntable 9s ease-in-out infinite;
-}
-
 /* The badge, alive: rays that turn, coals that breathe, embers that float up, a flame bro that bobs */
 @keyframes badgeCoal {
   0%,
@@ -658,7 +643,6 @@ p, li { text-wrap: pretty; }
   .fb-aura,
   .fb-puff,
   .fb-warm,
-  .turntable,
   .badge-rays,
   .badge-coal,
   .badge-ember,

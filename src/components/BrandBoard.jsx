@@ -4,18 +4,32 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE_OUT_EXPO } from '../easing'
 import { scrollToTarget } from '../lib/lenis'
+import useNoIndex from '../lib/useNoIndex'
 import FlameBro from './FlameBro'
 import Logo from './Logo'
+import BrandKit from './brand/BrandKit'
+import ProductSystem from './brand/ProductSystem'
+import RangeTheatre from './brand/RangeTheatre'
 
 // The chapters of the deck, in order. Drives the side index and the scroll cue.
 const SECTIONS = [
   { id: 'cover', label: 'Cover' },
+  { id: 'direction', label: 'Direction' },
   { id: 'marks', label: 'Logos' },
   { id: 'colour', label: 'Colour' },
   { id: 'typography', label: 'Typography' },
   { id: 'guidelines', label: 'Guidelines' },
+  { id: 'range', label: 'The range' },
+  { id: 'system', label: 'The system' },
+  { id: 'kit', label: 'The kit' },
   { id: 'tagline', label: 'Tagline' },
   { id: 'future', label: 'The future' },
+]
+
+const DIRECTION = [
+  { label: 'Arena', value: 'Food and Drink', note: 'Street food and private catering, cooked over real fire' },
+  { label: 'Vibe', value: 'Luxury', note: 'Rich, warm and unhurried. Premium without the fuss' },
+  { label: 'Direction', value: 'Gold Standard', note: 'One high mark, held from the trailer to the bottle' },
 ]
 
 const GUIDELINES = [
@@ -147,17 +161,6 @@ function Guideline({ index, title, copy, children }) {
   )
 }
 
-// A client pitch page: keep it out of search results
-function useNoIndex() {
-  useEffect(() => {
-    const meta = document.createElement('meta')
-    meta.name = 'robots'
-    meta.content = 'noindex, nofollow'
-    document.head.appendChild(meta)
-    return () => meta.remove()
-  }, [])
-}
-
 export default function BrandBoard() {
   useNoIndex()
 
@@ -215,6 +218,24 @@ export default function BrandBoard() {
           </span>
         </motion.button>
       </header>
+
+      {/* The direction */}
+      <Slide id="direction" eyebrow="The direction" title="Luxury, cooked over fire">
+        <div className="grid gap-6 md:grid-cols-3">
+          {DIRECTION.map(({ label, value, note }, index) => (
+            <motion.div
+              key={label}
+              {...reveal}
+              transition={{ ...reveal.transition, delay: index * 0.12 }}
+              className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-8 md:p-10"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#FFB703]">{label}</p>
+              <p className="mt-6 font-display text-4xl leading-tight text-[#F5F5F5]">{value}</p>
+              <p className="mt-4 text-sm leading-relaxed text-white/55">{note}</p>
+            </motion.div>
+          ))}
+        </div>
+      </Slide>
 
       {/* The logos */}
       <Slide id="marks" eyebrow="The marks" title="Two ways to wear the fire">
@@ -315,6 +336,21 @@ export default function BrandBoard() {
             </div>
           </Guideline>
         </div>
+      </Slide>
+
+      {/* The range */}
+      <Slide id="range" eyebrow="The range" title="Everything wears the fire">
+        <RangeTheatre />
+      </Slide>
+
+      {/* The product system */}
+      <Slide id="system" eyebrow="The system" title="One palette, every surface">
+        <ProductSystem />
+      </Slide>
+
+      {/* The kit */}
+      <Slide id="kit" eyebrow="The kit" title="Everything, ready to use">
+        <BrandKit />
       </Slide>
 
       {/* Tagline */}
