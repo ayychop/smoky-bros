@@ -281,19 +281,26 @@ export default function BrandBoard() {
 
       {/* Typography */}
       <Slide id="typography" eyebrow="Typography" title="A classic voice, a clean hand">
-        <div className="grid gap-6 md:grid-cols-2">
-          <motion.div {...reveal} className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-8 md:p-12">
+        <div className="grid gap-6 md:grid-cols-3">
+          <motion.div {...reveal} className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-8 md:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#FFB703]">Headings</p>
             <p className="mt-8 font-display text-8xl leading-none text-[#F5F5F5] md:text-9xl">Aa</p>
             <p className="mt-8 font-display text-3xl text-[#F5F5F5]">Playfair Display</p>
             <p className="mt-3 font-display text-xl italic text-white/60">From the pit to the plate</p>
             <p className="mt-6 text-sm leading-relaxed text-white/50">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz 0123456789</p>
           </motion.div>
-          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.12 }} className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-8 md:p-12">
+          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.12 }} className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-8 md:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#FFB703]">Body</p>
             <p className="mt-8 font-sans text-8xl font-semibold leading-none text-[#F5F5F5] md:text-9xl">Aa</p>
             <p className="mt-8 font-sans text-3xl font-semibold text-[#F5F5F5]">Inter</p>
             <p className="mt-3 font-sans text-xl text-white/60">Premium BBQ catering in Maidenhead</p>
+            <p className="mt-6 text-sm leading-relaxed text-white/50">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz 0123456789</p>
+          </motion.div>
+          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.24 }} className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-8 md:p-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#FFB703]">Accent</p>
+            <p className="font-cond mt-8 text-8xl font-semibold leading-none text-[#F5F5F5] md:text-9xl">Aa</p>
+            <p className="font-cond mt-8 text-3xl font-semibold tracking-[0.12em] text-[#F5F5F5]">Barlow Condensed</p>
+            <p className="font-cond mt-3 text-xl tracking-[0.24em] text-white/60">THE MENU</p>
             <p className="mt-6 text-sm leading-relaxed text-white/50">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz 0123456789</p>
           </motion.div>
         </div>

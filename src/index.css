@@ -15,6 +15,12 @@
 html {
   color-scheme: dark;
   background-color: #0C0908;
+  /* A sideways trackpad swipe must never trigger the browser's back gesture while scrolling the page */
+  overscroll-behavior-x: none;
+}
+
+body {
+  overscroll-behavior-x: none;
 }
 
 /* Lenis owns smooth scrolling, so native smooth scroll must stay off */

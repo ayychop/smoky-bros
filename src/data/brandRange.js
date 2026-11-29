@@ -1,7 +1,8 @@
 // The Smoky Bros BBQ range, as it is shown in the brand deck. Every number here is copied from the item's own
 // spec book or factory spec in the Smoky Bros Pack, so the deck and the paperwork always agree.
 //
-// Images are the 4K renders from the pack, resized for the web. Packaging also has a 3D model (GLB).
+// Stage images are the native 4K renders from the pack (3840 by 4800 apparel, 2300 square packaging). Each item also has a
+// small thumb for the picker row and as an instant preview while the 4K image arrives. Packaging also has a 3D model (GLB).
 
 const apparelImages = import.meta.glob('../assets/brand/apparel/*.jpg', { eager: true, query: '?url', import: 'default' })
 const packagingImages = import.meta.glob('../assets/brand/packaging/*.jpg', { eager: true, query: '?url', import: 'default' })
@@ -126,7 +127,7 @@ const UNIFORM_ALL = [
 //   Oxford Shirt SMOOX817 (Jet Black with Burnt Orange collar, cuffs and placket, but drawn all black)
 // Their images are already in src/assets/brand/apparel (service-shirt-*, oxford-shirt-*).
 
-export const UNIFORM = UNIFORM_ALL.filter((item) => !item.hold)
+export const UNIFORM = UNIFORM_ALL.filter((item) => !item.hold).map((item) => ({ ...item, thumb: apparel(item.id, 'front-thumb') }))
 
 export const SERVE = [
   {
@@ -141,6 +142,7 @@ export const SERVE = [
     ],
     notes: ['The wrap sits on the straight wall, clear of the shoulder and the cap', 'Survives a chiller, an ice bucket and a wet hand'],
     image: packaging('sauce-bottle'),
+    thumb: packaging('sauce-bottle-thumb'),
     model: model('sauce-bottle'),
   },
   {
@@ -150,6 +152,7 @@ export const SERVE = [
     facts: [['Container', 'Squeeze bottle']],
     notes: ['A black body with ember bands and an orange nozzle'],
     image: packaging('squeeze-bottle'),
+    thumb: packaging('squeeze-bottle-thumb'),
     model: model('squeeze-bottle'),
   },
   {
@@ -159,6 +162,7 @@ export const SERVE = [
     facts: [['Container', 'Hot coffee cup']],
     notes: ['A matte black wall carrying the badge'],
     image: packaging('hot-cup'),
+    thumb: packaging('hot-cup-thumb'),
     model: model('hot-cup'),
   },
   {
@@ -168,6 +172,7 @@ export const SERVE = [
     facts: [['Container', 'Cold soda cup']],
     notes: ['Clear dome lid and straw, an ember band at the rim and the foot'],
     image: packaging('cold-cup'),
+    thumb: packaging('cold-cup-thumb'),
     model: model('cold-cup'),
   },
   {
@@ -180,6 +185,7 @@ export const SERVE = [
     ],
     notes: ['A matte lid with a fine ember keyline and the badge, closed with an orange tab'],
     image: packaging('gift-box'),
+    thumb: packaging('gift-box-thumb'),
     model: model('gift-box'),
   },
   {
@@ -189,6 +195,7 @@ export const SERVE = [
     facts: [['Handles', 'Twisted paper']],
     notes: ['Natural kraft, so the badge and the name do all the talking'],
     image: packaging('paper-bag'),
+    thumb: packaging('paper-bag-thumb'),
     model: model('paper-bag'),
   },
   {
@@ -201,6 +208,7 @@ export const SERVE = [
     ],
     notes: ['Opens to the Smoke Veil pattern, so the box is part of the gift'],
     image: packaging('shipping-box'),
+    thumb: packaging('shipping-box-thumb'),
     model: model('shipping-box'),
   },
 ]

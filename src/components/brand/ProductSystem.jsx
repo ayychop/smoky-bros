@@ -1,12 +1,9 @@
 import { motion } from 'framer-motion'
-import { useEffect } from 'react'
 import { EASE_OUT_EXPO } from '../../easing'
 import { CLOTH_COLOURS, PRINT_COLOURS } from '../../data/brandRange'
 
-// What holds the range together: the colours on cloth, the colours in print, the product type and the Smoke Veil pattern.
-// Bebas Neue and Anton are the type named on every factory spec. They are loaded here, so only the deck pays for them.
-
-const FONTS = 'https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&display=swap'
+// What holds the range together: the colours on cloth, the colours in print and the Smoke Veil pattern. The type is the site's own,
+// shown in the Typography chapter.
 
 const reveal = {
   initial: { opacity: 0, y: 40 },
@@ -15,7 +12,6 @@ const reveal = {
   transition: { duration: 1, ease: EASE_OUT_EXPO },
 }
 
-const card = 'rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01]'
 
 function Chip({ colour, delay = 0 }) {
   return (
@@ -54,15 +50,6 @@ function SmokeVeil({ className = '' }) {
 }
 
 export default function ProductSystem() {
-  useEffect(() => {
-    if (document.querySelector('link[data-deck-fonts]')) return
-    const link = document.createElement('link')
-    link.rel = 'stylesheet'
-    link.href = FONTS
-    link.dataset.deckFonts = ''
-    document.head.appendChild(link)
-  }, [])
-
   return (
     <div className="space-y-16 md:space-y-24">
       <div className="grid gap-12 lg:grid-cols-[3fr_4fr] lg:gap-16">
@@ -84,20 +71,8 @@ export default function ProductSystem() {
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
-        <motion.div {...reveal} className={`${card} p-8 md:p-10`}>
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#FFB703]">Brand type</p>
-          <p className="mt-8 text-8xl leading-none text-[#F5F5F5]" style={{ fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif" }}>Aa</p>
-          <p className="mt-6 text-3xl tracking-[0.04em] text-[#F5F5F5]" style={{ fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif" }}>Bebas Neue</p>
-          <p className="mt-3 text-sm leading-relaxed text-white/50">The brand font, named on all seven packaging specs</p>
-        </motion.div>
-        <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.1 }} className={`${card} p-8 md:p-10`}>
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#FFB703]">Product type</p>
-          <p className="mt-8 text-8xl leading-none text-[#F5F5F5]" style={{ fontFamily: "Anton, 'Barlow Condensed', sans-serif" }}>Aa</p>
-          <p className="mt-6 text-3xl tracking-[0.02em] text-[#F5F5F5]" style={{ fontFamily: "Anton, 'Barlow Condensed', sans-serif" }}>Anton</p>
-          <p className="mt-3 text-sm leading-relaxed text-white/50">The product font, named on all seven packaging specs</p>
-        </motion.div>
-        <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.2 }} className="relative min-h-[16rem] overflow-hidden rounded-3xl ring-1 ring-white/15">
+      <div>
+        <motion.div {...reveal} className="relative min-h-[16rem] overflow-hidden rounded-3xl ring-1 ring-white/15">
           <SmokeVeil className="absolute inset-0 h-full w-full" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#1B0802] from-30% via-[#1B0802]/85 via-55% to-transparent" />
           <div className="relative flex h-full min-h-[16rem] flex-col justify-end p-8 md:p-10">

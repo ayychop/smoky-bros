@@ -9,8 +9,8 @@ import Model3D from '../Model3D'
 // Uniform shows front, back and the stitched detail. Packaging shows the studio shot and a real 3D model you can turn.
 
 const ITEMS = [
-  ...UNIFORM.map((item) => ({ ...item, group: 'uniform', thumb: item.views.front })),
-  ...SERVE.map((item) => ({ ...item, group: 'serve', thumb: item.image })),
+  ...UNIFORM.map((item) => ({ ...item, group: 'uniform' })),
+  ...SERVE.map((item) => ({ ...item, group: 'serve' })),
 ]
 
 const GROUPS = [
@@ -96,6 +96,8 @@ export default function RangeTheatre() {
         {/* The studio plate */}
         <div>
           <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-[#EDEBE6] shadow-[0_50px_100px_-40px_rgba(200,54,10,0.55)] ring-1 ring-white/15">
+            {/* The small copy shows at once, then the 4K image fades in over it */}
+            {!model && (view === 'front' || view === 'studio') ? <img src={item.thumb} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" /> : null}
             <AnimatePresence initial={false}>
               {model ? (
                 <motion.div key={`${item.id}-model`} className="absolute inset-x-4 bottom-[4.5rem] top-12" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
@@ -220,7 +222,7 @@ export default function RangeTheatre() {
       </div>
 
       {/* The line */}
-      <ul aria-label="Every piece" className="mt-12 flex snap-x gap-3 overflow-x-auto pb-3 [scrollbar-width:none] md:grid md:grid-cols-7 md:overflow-visible [&::-webkit-scrollbar]:hidden">
+      <ul aria-label="Every piece" className="mt-12 flex snap-x overscroll-x-contain gap-3 overflow-x-auto pb-3 [scrollbar-width:none] md:grid md:grid-cols-7 md:overflow-visible [&::-webkit-scrollbar]:hidden">
         {shown.map((entry) => {
           const on = entry.id === activeId
           return (
