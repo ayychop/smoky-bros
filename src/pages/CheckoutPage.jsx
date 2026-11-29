@@ -1,7 +1,7 @@
 import { Flame, Loader2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import bottle from '../assets/sauce-bottle.png'
+import bottle from '../assets/sauce-bottle.webp'
 import BookingSuccess from '../components/booking/BookingSuccess'
 import Field from '../components/forms/Field'
 import MagneticButton from '../components/MagneticButton'

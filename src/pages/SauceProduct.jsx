@@ -83,7 +83,7 @@ export default function SauceProduct() {
                 src={bottleModel}
                 alt="A bottle of Bros BBQ Sauce. Drag to turn it."
                 className="h-full w-full"
-                fallback={<SauceBottle className="h-full w-auto" />}
+                fallback={<SauceBottle eager className="h-full w-auto" />}
                 orbit="0deg 84deg auto"
                 fov="20deg"
                 speed="24deg"

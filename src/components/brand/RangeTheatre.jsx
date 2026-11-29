@@ -97,7 +97,7 @@ export default function RangeTheatre() {
         <div>
           <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-[#EDEBE6] shadow-[0_50px_100px_-40px_rgba(200,54,10,0.55)] ring-1 ring-white/15">
             {/* The small copy shows at once, then the 4K image fades in over it */}
-            {!model && (view === 'front' || view === 'studio') ? <img src={item.thumb} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" /> : null}
+            {!model && (view === 'front' || view === 'studio') ? <img src={item.thumb} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" /> : null}
             <AnimatePresence initial={false}>
               {model ? (
                 <motion.div key={`${item.id}-model`} className="absolute inset-x-4 bottom-[4.5rem] top-12" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
@@ -121,6 +121,8 @@ export default function RangeTheatre() {
                   alt={`${item.name}, ${VIEW_LABEL[view].toLowerCase()}`}
                   width="1200"
                   height="1200"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
                   initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
