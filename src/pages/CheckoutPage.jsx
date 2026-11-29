@@ -16,12 +16,12 @@ const EMPTY = { email: '', name: '', phone: '', line1: '', line2: '', city: '', 
 
 function validate(data) {
   const errors = {}
-  if (!/^\S+@\S+\.\S+$/.test(data.email.trim())) errors.email = 'Enter a valid email address.'
-  if (!data.name.trim()) errors.name = 'Tell us your name.'
-  if (data.phone.trim() && data.phone.replace(/\D/g, '').length < 7) errors.phone = 'That number looks too short.'
-  if (!data.line1.trim()) errors.line1 = 'Enter the first line of the address.'
-  if (!data.city.trim()) errors.city = 'Enter the town or city.'
-  if (!/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(data.postcode.trim())) errors.postcode = 'Enter a UK postcode, like SL6 1AA.'
+  if (!/^\S+@\S+\.\S+$/.test(data.email.trim())) errors.email = 'Enter a valid email address'
+  if (!data.name.trim()) errors.name = 'Tell us your name'
+  if (data.phone.trim() && data.phone.replace(/\D/g, '').length < 7) errors.phone = 'That number looks too short'
+  if (!data.line1.trim()) errors.line1 = 'Enter the first line of the address'
+  if (!data.city.trim()) errors.city = 'Enter the town or city'
+  if (!/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(data.postcode.trim())) errors.postcode = 'Enter a UK postcode, like SL6 1AA'
   return errors
 }
 
@@ -104,16 +104,16 @@ export default function CheckoutPage() {
   if (order) {
     return (
       <>
-        <PageHeader eyebrow="Checkout" title="Order placed" copy="This was an example order, so nothing was charged." />
+        <PageHeader eyebrow="Checkout" title="Order placed" copy="This was an example order so nothing was charged" />
         <div className="paper pb-24 pt-12">
           <section className="mx-auto max-w-6xl px-6">
             <BookingSuccess
               reference={order.reference}
               title="Example order placed"
               lines={[
-                `Thanks ${order.name}. ${order.count} ${order.count === 1 ? 'bottle' : 'bottles'} of Bros BBQ Sauce (${order.total}) would be on the way.`,
-                `A confirmation would go to ${order.email}.`,
-                'This is an example order. Real orders switch on when the shop goes live.',
+                `Thanks ${order.name}, ${order.count} ${order.count === 1 ? 'bottle' : 'bottles'} of Bros BBQ Sauce (${order.total}) would be on the way`,
+                `A confirmation would go to ${order.email}`,
+                'This is an example order, real orders switch on when the shop goes live',
               ]}
             />
           </section>
@@ -124,14 +124,14 @@ export default function CheckoutPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Checkout" title="Almost there" copy="Tell us where the sauce is going. This is an example checkout, so nothing is charged." />
+      <PageHeader eyebrow="Checkout" title="Almost there" copy="Tell us where the sauce is going, this is an example checkout so nothing is charged" />
 
       <div className="paper pb-20 pt-12">
         <section className="mx-auto max-w-6xl px-6">
           {count === 0 ? (
             <div className="mx-auto max-w-lg rounded-3xl border border-ink bg-cream px-8 py-14 text-center shadow-sticker">
               <p className="font-display text-3xl text-ink">Your basket is empty</p>
-              <p className="mt-3 text-base font-medium text-ink/70">Add a bottle and come back.</p>
+              <p className="mt-3 text-base font-medium text-ink/70">Add a bottle and come back</p>
               <div className="mt-8">
                 <MagneticButton>
                   <Link
@@ -150,14 +150,14 @@ export default function CheckoutPage() {
                   <fieldset className="space-y-6">
                     <legend className="mb-6 font-display text-3xl text-ink">Contact</legend>
                     <Field label="Email" name="email" type="email" value={data.email} onChange={set('email')} error={errors.email} required autoComplete="email" />
-                    <Field label="Phone" name="phone" type="tel" value={data.phone} onChange={set('phone')} error={errors.phone} autoComplete="tel" inputMode="tel" hint="Optional. Only used if the courier needs to reach you." />
+                    <Field label="Phone" name="phone" type="tel" value={data.phone} onChange={set('phone')} error={errors.phone} autoComplete="tel" inputMode="tel" hint="Optional, only used if the courier needs to reach you" />
                   </fieldset>
 
                   <fieldset className="space-y-6">
                     <legend className="mb-6 font-display text-3xl text-ink">Delivery</legend>
                     <Field label="Full name" name="name" value={data.name} onChange={set('name')} error={errors.name} required autoComplete="name" />
                     <Field label="Address" name="line1" value={data.line1} onChange={set('line1')} error={errors.line1} required autoComplete="address-line1" />
-                    <Field label="Flat, suite or building" name="line2" value={data.line2} onChange={set('line2')} autoComplete="address-line2" hint="Optional." />
+                    <Field label="Flat, suite or building" name="line2" value={data.line2} onChange={set('line2')} autoComplete="address-line2" hint="Optional" />
                     <div className="grid gap-6 sm:grid-cols-2">
                       <Field label="Town or city" name="city" value={data.city} onChange={set('city')} error={errors.city} required autoComplete="address-level2" />
                       <Field label="Postcode" name="postcode" value={data.postcode} onChange={set('postcode')} error={errors.postcode} required autoComplete="postal-code" />
@@ -169,7 +169,7 @@ export default function CheckoutPage() {
                     <div className="rounded-2xl border border-dashed border-ink/50 bg-white/60 px-6 py-7">
                       <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-chili">Example checkout</p>
                       <p className="mt-3 text-base font-medium leading-relaxed text-ink/80">
-                        Card payments are connected when the shop goes live. Until then nothing is charged, and please do not type card details anywhere on this page.
+                        Card payments are connected when the shop goes live. Until then nothing is charged, and please do not type card details anywhere on this page
                       </p>
                     </div>
                   </fieldset>

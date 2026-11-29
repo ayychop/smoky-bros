@@ -177,7 +177,7 @@ export default function SauceProduct() {
               </li>
               <li className="flex items-center gap-3">
                 <ShieldCheck size={17} aria-hidden="true" className="shrink-0 text-sun" strokeWidth={1.8} />
-                Example shop. The checkout works, but no payment is taken
+                Example shop, the checkout works but no payment is taken
               </li>
             </ul>
 

@@ -124,7 +124,7 @@ function SauceCard() {
               The Sauce
             </ExitSign>
             <h3 className="mt-4 font-display text-3xl leading-tight text-white md:text-5xl">Bros BBQ Sauce</h3>
-            <p className="mt-3 max-w-sm text-balance text-base leading-relaxed text-white/70">Sweet, smoky or spicy. Pick your heat, then put it on everything</p>
+            <p className="mt-3 max-w-sm text-balance text-base leading-relaxed text-white/70">Sweet, smoky or spicy, pick your heat then put it on everything</p>
             <div role="radiogroup" aria-label="Choose your heat" className="pointer-events-auto mt-5 flex flex-wrap gap-2.5">
               {HEATS.map((level) => {
                 const on = level.id === heat

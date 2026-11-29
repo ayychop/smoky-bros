@@ -27,21 +27,21 @@ const SECTIONS = [
 ]
 
 const DIRECTION = [
-  { label: 'Arena', value: 'Food and Drink', note: 'From street food and catering to sit-down restaurants, cooked over real fire' },
-  { label: 'Vibe', value: 'Luxury', note: 'Rich, warm and unhurried. Premium without the fuss' },
+  { label: 'Arena', value: 'Food and Drink', note: 'From street food and catering to restaurants, cooked over real fire' },
+  { label: 'Vibe', value: 'Luxury', note: 'Rich, warm and unhurried, premium without the fuss' },
   { label: 'Direction', value: 'Global Franchise', note: 'Restaurants in the world\u2019s high-spending cities, where new business is welcome' },
 ]
 
 const GUIDELINES = [
-  { title: 'Give it room', copy: 'Keep clear space around the logo, at least the height of the flame on every side.' },
-  { title: 'Keep it legible', copy: 'The main logo never runs smaller than 64 pixels tall. Below that, use the flame bro.' },
-  { title: 'Right ground only', copy: 'Place it on Deep Charcoal or Warm Ash. Never on busy photography.' },
-  { title: 'Never distort', copy: 'No stretching, rotating, recolouring or added effects. The logo stays as drawn.' },
+  { title: 'Give it room', copy: 'Keep clear space around the logo, at least the height of the flame on every side' },
+  { title: 'Keep it legible', copy: 'The main logo never runs smaller than 64 pixels tall, below that use the flame bro' },
+  { title: 'Right ground only', copy: 'Place it on Deep Charcoal or Warm Ash, never on busy photography' },
+  { title: 'Never distort', copy: 'No stretching, rotating, recolouring or added effects, the logo stays as drawn' },
 ]
 
 const MARKS = [
-  { id: 'main', numeral: 'I', name: 'The Main Logo', note: 'The badge. For the trailer, the menu board and anywhere we sign our name', Mark: Logo, markClass: 'h-full w-full' },
-  { id: 'second', numeral: 'II', name: 'The Second Logo', note: 'The flame bro. For the playful moments, the socials and the stickers', Mark: FlameBro, markClass: 'h-[80%] w-auto' },
+  { id: 'main', numeral: 'I', name: 'The Main Logo', note: 'The badge, for the trailer, the menu board and anywhere we sign our name', Mark: Logo, markClass: 'h-full w-full' },
+  { id: 'second', numeral: 'II', name: 'The Second Logo', note: 'The flame bro, for the playful moments, the socials and the stickers', Mark: FlameBro, markClass: 'h-[80%] w-auto' },
 ]
 
 const COLOURS = [
@@ -199,7 +199,7 @@ export default function BrandBoard() {
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, delay: 0.6 }}
         >
-          The identity, the palette and the road ahead. Prepared for private presentation.
+          The identity, the palette and the road ahead, prepared for private presentation
         </motion.p>
         <motion.button
           type="button"

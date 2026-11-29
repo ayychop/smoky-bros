@@ -157,7 +157,7 @@ export default function CartDrawer() {
               <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
                 <ShoppingBag size={38} aria-hidden="true" strokeWidth={1.4} className="text-sun" />
                 <p className="mt-5 font-display text-2xl">Nothing here yet</p>
-                <p className="mt-2 text-sm text-white/60">The sauce is waiting.</p>
+                <p className="mt-2 text-sm text-white/60">The sauce is waiting</p>
                 <Link to="/sauce" className={`mt-7 inline-flex rounded-full bg-chili px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-flame ${ring}`}>
                   Shop the sauce
                 </Link>
@@ -195,7 +195,7 @@ export default function CartDrawer() {
                   <Link to="/checkout" className={`mt-5 flex w-full items-center justify-center rounded-full bg-chili px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-ember transition-colors hover:bg-flame ${ring}`}>
                     Checkout
                   </Link>
-                  <p className="mt-3 text-center text-[0.7rem] uppercase tracking-[0.16em] text-white/40">Example shop. No payment is taken</p>
+                  <p className="mt-3 text-center text-[0.7rem] uppercase tracking-[0.16em] text-white/40">Example shop, no payment is taken</p>
                 </footer>
               </>
             )}
