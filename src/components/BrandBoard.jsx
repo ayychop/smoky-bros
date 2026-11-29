@@ -29,7 +29,7 @@ const SECTIONS = [
 const DIRECTION = [
   { label: 'Arena', value: 'Food and Drink', note: 'From street food and catering to sit-down restaurants, cooked over real fire' },
   { label: 'Vibe', value: 'Luxury', note: 'Rich, warm and unhurried. Premium without the fuss' },
-  { label: 'Direction', value: 'Global Franchise', note: 'Restaurants opened across the world, starting where new business is welcome' },
+  { label: 'Direction', value: 'Global Franchise', note: 'Restaurants in the world\u2019s high-spending cities, where new business is welcome' },
 ]
 
 const GUIDELINES = [
@@ -53,7 +53,7 @@ const COLOURS = [
 
 const STATS = [
   { label: 'Milestone', value: 1000, unit: 'Events booked' },
-  { label: 'Expansion', text: 'First franchise restaurants', unit: 'Ghana, Nigeria, Dubai' },
+  { label: 'Expansion', text: 'First franchise restaurants', unit: 'Dubai, Lagos, Accra' },
 ]
 
 const reveal = {
