@@ -7,12 +7,12 @@ import { EASE_OUT_EXPO } from '../../easing'
 const BASE = `${import.meta.env.BASE_URL}brand-kit/`
 
 const KIT = [
-  { name: 'The Main Logo', note: 'The badge', preview: 'main-logo.png', plate: 'dark', files: [['SVG', 'main-logo.svg'], ['PNG', 'main-logo.png']] },
-  { name: 'The Second Logo', note: 'The flame bro', preview: 'second-logo-flame-bro.png', plate: 'light', files: [['SVG', 'second-logo-flame-bro.svg'], ['PNG', 'second-logo-flame-bro.png']] },
-  { name: 'The Sticker', note: 'The flame bro with its outline', preview: 'second-logo-flame-bro-sticker.png', plate: 'light', files: [['SVG', 'second-logo-flame-bro-sticker.svg'], ['PNG', 'second-logo-flame-bro-sticker.png']] },
-  { name: 'App icon and favicon', note: 'For the browser tab and the home screen', preview: 'icon-512.png', plate: 'dark', files: [['512', 'icon-512.png'], ['192', 'icon-192.png'], ['Apple', 'apple-touch-icon.png'], ['SVG', 'favicon-flame.svg'], ['ICO', 'favicon.ico']] },
-  { name: 'Share image', note: 'What shows when the link is shared', preview: 'share-image.png', plate: 'contain', span: 'md:col-span-2', files: [['PNG', 'share-image.png']] },
-  { name: 'The Palette', note: 'Every colour, with its values', preview: 'Brand-Palette.png', plate: 'contain', span: 'md:col-span-2 lg:col-span-3', files: [['PNG', 'Brand-Palette.png']] },
+  { name: 'The Main Logo', note: 'The badge', preview: 'Smoky-Bros-Main-Logo.png', plate: 'dark', files: [['SVG', 'Smoky-Bros-Main-Logo.svg'], ['PNG', 'Smoky-Bros-Main-Logo.png']] },
+  { name: 'The Second Logo', note: 'The flame bro', preview: 'Smoky-Bros-Flame-Bro.png', plate: 'light', files: [['SVG', 'Smoky-Bros-Flame-Bro.svg'], ['PNG', 'Smoky-Bros-Flame-Bro.png']] },
+  { name: 'The Sticker', note: 'The flame bro with its outline', preview: 'Smoky-Bros-Flame-Bro-Sticker.png', plate: 'light', files: [['SVG', 'Smoky-Bros-Flame-Bro-Sticker.svg'], ['PNG', 'Smoky-Bros-Flame-Bro-Sticker.png']] },
+  { name: 'App icon and favicon', note: 'For the browser tab and the home screen', preview: 'Smoky-Bros-App-Icon-512.png', plate: 'dark', files: [['512 px', 'Smoky-Bros-App-Icon-512.png'], ['192 px', 'Smoky-Bros-App-Icon-192.png'], ['Apple touch', 'Smoky-Bros-Apple-Touch-Icon.png'], ['SVG', 'Smoky-Bros-Favicon.svg'], ['ICO', 'Smoky-Bros-Favicon.ico']] },
+  { name: 'Share image', note: 'What shows when the link is shared', preview: 'Smoky-Bros-Share-Image.png', plate: 'contain', span: 'md:col-span-2', files: [['PNG', 'Smoky-Bros-Share-Image.png']] },
+  { name: 'The Palette', note: 'Every colour, with its values', preview: 'Smoky-Bros-Brand-Palette.png', plate: 'contain', span: 'md:col-span-2 lg:col-span-3', files: [['PNG', 'Smoky-Bros-Brand-Palette.png']] },
 ]
 
 const PLATE = {
@@ -43,7 +43,7 @@ function Tile({ item, index }) {
             <li key={file}>
               <a
                 href={`${BASE}${file}`}
-                download
+                download={file}
                 aria-label={`Download ${name}, ${label}`}
                 className="flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors duration-300 hover:border-[#FFB703] hover:text-[#FFB703] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFB703]"
               >
