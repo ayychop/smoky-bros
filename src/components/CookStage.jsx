@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
 import { EASE_OUT_EXPO } from '../easing'
 import DryIce from './DryIce'
+import markModel from '../assets/brand/models/sb-mark.glb?url'
 import MarkMini from './MarkMini'
+import Model3D from './Model3D'
 import { MileMarker } from './RoadSign'
 import Smoke from './Smoke'
 
@@ -21,7 +23,16 @@ export default function CookStage() {
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 1.1, ease: EASE_OUT_EXPO }}
       >
-        <MarkMini title="Smoky Bros BBQ" className="mx-auto h-32 w-auto sm:h-40" />
+        <Model3D
+          src={markModel}
+          alt="The Smoky Bros SB monogram, swaying in 3D"
+          className="mx-auto h-44 w-44 sm:h-56 sm:w-56"
+          fallback={<MarkMini title="Smoky Bros BBQ" className="h-full w-full" />}
+          sway={24}
+          orbit="0deg 84deg auto"
+          fov="22deg"
+          exposure={1}
+        />
       </motion.div>
 
       <motion.h2

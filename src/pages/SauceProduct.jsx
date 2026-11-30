@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, ChevronDown, Flame, Rotate3d, ShieldCheck, Truck } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import bottleModel from '../assets/brand/models/sauce-bottle.glb?url'
+import bottleModel from '../assets/brand/models/hot-sauce-bottle.glb?url'
 import Model3D from '../components/Model3D'
 import { ExitSign } from '../components/RoadSign'
 import SauceBottle from '../components/SauceBottle'
@@ -102,7 +102,7 @@ export default function SauceProduct() {
 
           {/* The details and the buy */}
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.12, ease: EASE_OUT_EXPO }}>
-            <ExitSign exit="03" className="text-white">
+            <ExitSign exit="02" className="text-white">
               The Sauce
             </ExitSign>
             <h1 className="mt-5 font-display text-5xl leading-[1.04] md:text-6xl">{PRODUCT.name}</h1>

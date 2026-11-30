@@ -7,7 +7,7 @@ import { HEATS, PRODUCT, money } from '../data/shop'
 import { EASE_OUT_EXPO } from '../easing'
 import { cn } from '../lib/cn'
 import { ExitSign } from './RoadSign'
-import bottleModel from '../assets/brand/models/sauce-bottle.glb?url'
+import bottleModel from '../assets/brand/models/hot-sauce-bottle.glb?url'
 import Model3D from './Model3D'
 import SauceBottle from './SauceBottle'
 import Scallop from './Scallop'
@@ -119,7 +119,7 @@ function SauceCard() {
 
         <div className="pointer-events-none relative grid w-full items-center gap-2 p-6 [transform-style:preserve-3d] md:grid-cols-[1.05fr_1fr] md:p-8">
           <div style={{ transform: 'translateZ(40px)' }}>
-            <ExitSign exit="03" className="text-white">
+            <ExitSign exit="02" className="text-white">
               The Sauce
             </ExitSign>
             <h3 className="mt-4 font-display text-3xl leading-tight text-white md:text-5xl">Bros BBQ Sauce</h3>
@@ -193,7 +193,7 @@ export default function PremiumMenu() {
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 1, ease: EASE_OUT_EXPO }}
         >
-          <ExitSign exit="02" className="text-white">
+          <ExitSign exit="01" className="text-white">
             The Menu
           </ExitSign>
           <h2 className="mt-4 max-w-xl font-display text-5xl leading-[1.02] text-white [text-wrap:balance] md:text-7xl">Come hungry, leave happy</h2>

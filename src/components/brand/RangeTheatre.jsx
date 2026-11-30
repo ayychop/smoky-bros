@@ -224,7 +224,7 @@ export default function RangeTheatre() {
       </div>
 
       {/* The line */}
-      <ul aria-label="Every piece" className="mt-12 flex snap-x overscroll-x-contain gap-3 overflow-x-auto pb-3 [scrollbar-width:none] md:grid md:grid-cols-7 md:overflow-visible [&::-webkit-scrollbar]:hidden">
+      <ul aria-label="Every piece" className="mt-12 flex snap-x overscroll-x-contain gap-3 overflow-x-auto pb-3 [scrollbar-width:none] md:grid md:grid-cols-8 md:overflow-visible [&::-webkit-scrollbar]:hidden">
         {shown.map((entry) => {
           const on = entry.id === activeId
           return (

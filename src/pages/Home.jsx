@@ -11,9 +11,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <CookStage />
-      <QuickActions />
       <PremiumMenu />
+      <QuickActions />
+      <CookStage />
       <OriginStory />
       <BroCode />
       <TestimonialMarquee />

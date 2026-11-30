@@ -110,7 +110,7 @@ export default function QuickActions() {
     <section aria-label="Quick actions" className="paper relative isolate overflow-hidden px-6 pb-24 pt-20 text-ink md:pb-32 md:pt-24">
       <Smoke tone="light" plumes={2} />
       <Reveal className="relative mx-auto mb-12 max-w-3xl text-center md:mb-14">
-        <ExitSign exit="01">Choose your stop</ExitSign>
+        <ExitSign exit="03">Choose your stop</ExitSign>
         <h2 className="mt-4 font-display text-4xl leading-[1.05] [text-wrap:balance] md:text-6xl">Three ways to enjoy your BBQ</h2>
       </Reveal>
       <div className="relative mx-auto grid max-w-5xl grid-cols-1 items-start gap-8 md:grid-cols-3 md:gap-7">

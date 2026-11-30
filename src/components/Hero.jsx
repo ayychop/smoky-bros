@@ -131,10 +131,10 @@ export default function Hero() {
                 alt="The Smoky Bros SB monogram, swaying in 3D"
                 className="h-full w-full"
                 fallback={<MarkMini title="Smoky Bros BBQ" className="h-full w-full" />}
-                sway={34}
+                sway={24}
                 orbit="0deg 84deg auto"
                 fov="22deg"
-                exposure={1.25}
+                exposure={1}
               />
             </motion.div>
           </div>
