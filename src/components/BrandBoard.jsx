@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE_OUT_EXPO } from '../easing'
 import { scrollToTarget } from '../lib/lenis'
-import useNoIndex from '../lib/useNoIndex'
 import MarkMini, { Lockup } from './MarkMini'
 import BrandKit from './brand/BrandKit'
 import ProductSystem from './brand/ProductSystem'
@@ -170,7 +169,6 @@ function Guideline({ index, title, copy, children }) {
 }
 
 export default function BrandBoard() {
-  useNoIndex()
 
   return (
     <main className="relative overflow-hidden bg-[#050505] text-[#F5F5F5]">

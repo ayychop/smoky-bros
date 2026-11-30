@@ -10,7 +10,6 @@ import Reveal from '../components/Reveal'
 import { PRODUCT, money } from '../data/shop'
 import { useCart } from '../lib/cartContext'
 import { makeReference } from '../lib/reference'
-import useNoIndex from '../lib/useNoIndex'
 
 const EMPTY = { email: '', name: '', phone: '', line1: '', line2: '', city: '', postcode: '' }
 
@@ -70,7 +69,6 @@ function Summary({ lines, subtotal, delivery, total }) {
 
 export default function CheckoutPage() {
   // EXAMPLE shop: remove this line when real checkout goes live
-  useNoIndex('noindex')
   const { lines, count, subtotal, delivery, total, clear } = useCart()
   const [data, setData] = useState(EMPTY)
   const [errors, setErrors] = useState({})

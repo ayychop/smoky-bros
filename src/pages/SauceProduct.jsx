@@ -12,7 +12,6 @@ import Stepper from '../components/shop/Stepper'
 import { DELIVERY, HEATS, PRODUCT, money } from '../data/shop'
 import { EASE_OUT_EXPO } from '../easing'
 import { useCart } from '../lib/cartContext'
-import useNoIndex from '../lib/useNoIndex'
 
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun'
 
@@ -40,7 +39,6 @@ function Fold({ title, children }) {
 
 export default function SauceProduct() {
   // EXAMPLE shop: remove this line when the real product goes live
-  useNoIndex('noindex')
   const { add, open } = useCart()
   const navigate = useNavigate()
   // The heat can arrive from the menu card (/sauce?heat=hot)

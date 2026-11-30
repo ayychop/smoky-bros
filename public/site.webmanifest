@@ -1,14 +1,29 @@
 {
+  "id": "/",
   "name": "Smoky Bros BBQ",
   "short_name": "Smoky Bros",
-  "description": "Premium BBQ catering and street food in Maidenhead, Berkshire. Low and slow, ready to go.",
+  "description": "Premium BBQ catering and street food in Maidenhead, Berkshire. Smoked low and slow over live fire. Bookings open for 2027.",
+  "lang": "en-GB",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0C0908",
   "theme_color": "#0C0908",
+  "categories": [
+    "food",
+    "business"
+  ],
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }

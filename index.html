@@ -9,12 +9,17 @@
       name="description"
       content="Smoky Bros BBQ is premium BBQ catering and street food in Maidenhead, Berkshire. Smoked low and slow over live fire, ready to go for weddings, parties, corporate events and pop ups. Bookings open for 2027."
     />
-    <meta name="keywords" content="Smoky Bros, BBQ catering, Maidenhead, Berkshire, street food, smoked brisket, wedding catering, event catering" />
+    <meta name="keywords" content="Smoky Bros, BBQ catering, Maidenhead, Berkshire, street food, smoked brisket, wedding catering, event catering, corporate catering, live fire" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Smoky Bros BBQ" />
     <meta name="theme-color" content="#0C0908" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-title" content="Smoky Bros" />
+    <meta name="application-name" content="Smoky Bros BBQ" />
+    <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href="%VITE_SITE_URL%/" />
 
-    <!-- Icons: the S on a browser tab, a phone home screen and as an installed app -->
+    <!-- Icons: the SB on a browser tab, a phone home screen and as an installed app -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -28,7 +33,7 @@
     <meta property="og:title" content="Smoky Bros BBQ | Made in Smoke" />
     <meta
       property="og:description"
-      content="Premium BBQ catering and street food in Maidenhead. Smoked low and slow over live fire. Low and slow ready to go."
+      content="Premium BBQ catering and street food in Maidenhead, Berkshire. Smoked low and slow over live fire, ready to go for weddings, parties and corporate events. Bookings open for 2027."
     />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
@@ -36,37 +41,56 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Smoky Bros BBQ logo, an S with a flame, beside the words Made in Smoke" />
+    <meta property="og:image:alt" content="The Smoky Bros BBQ SB monogram with a flame, above the words Made in Smoke" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Smoky Bros BBQ | Made in Smoke" />
     <meta
       name="twitter:description"
-      content="Premium BBQ catering and street food in Maidenhead. Smoked low and slow over live fire."
+      content="Premium BBQ catering and street food in Maidenhead, Berkshire. Smoked low and slow over live fire, ready to go for weddings, parties and corporate events. Bookings open for 2027."
     />
     <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
-    <meta name="twitter:image:alt" content="The Smoky Bros BBQ logo, an S with a flame" />
+    <meta name="twitter:image:alt" content="The Smoky Bros BBQ SB monogram with a flame, above the words Made in Smoke" />
 
     <!-- Search engines: tells them who we are, where we cook and how to find us -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "FoodEstablishment",
-        "name": "Smoky Bros BBQ",
-        "alternateName": "Smoky Bros",
-        "description": "Premium BBQ catering and street food, smoked low and slow over live fire.",
-        "servesCuisine": "Barbecue",
-        "url": "%VITE_SITE_URL%/",
-        "logo": "%VITE_SITE_URL%/icon-512.png",
-        "image": "%VITE_SITE_URL%/og-image.png",
-        "sameAs": ["https://www.instagram.com/smokybrosuk/"],
-        "areaServed": "Berkshire, United Kingdom",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Maidenhead",
-          "addressRegion": "Berkshire",
-          "addressCountry": "GB"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "%VITE_SITE_URL%/#website",
+            "url": "%VITE_SITE_URL%/",
+            "name": "Smoky Bros BBQ",
+            "inLanguage": "en-GB",
+            "publisher": { "@id": "%VITE_SITE_URL%/#business" }
+          },
+          {
+            "@type": "FoodEstablishment",
+            "@id": "%VITE_SITE_URL%/#business",
+            "name": "Smoky Bros BBQ",
+            "alternateName": "Smoky Bros",
+            "slogan": "Made in Smoke",
+            "description": "Premium BBQ catering and street food, smoked low and slow over live fire. Weddings, parties, corporate events and pop ups across Berkshire.",
+            "servesCuisine": "Barbecue",
+            "url": "%VITE_SITE_URL%/",
+            "logo": "%VITE_SITE_URL%/icon-512.png",
+            "image": "%VITE_SITE_URL%/og-image.png",
+            "sameAs": ["https://www.instagram.com/smokybrosuk/"],
+            "areaServed": { "@type": "AdministrativeArea", "name": "Berkshire, United Kingdom" },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Maidenhead",
+              "addressRegion": "Berkshire",
+              "addressCountry": "GB"
+            },
+            "potentialAction": {
+              "@type": "ReserveAction",
+              "name": "Book the Bros",
+              "target": "%VITE_SITE_URL%/book"
+            }
+          }
+        ]
       }
     </script>
 
