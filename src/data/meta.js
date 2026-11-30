@@ -2,7 +2,7 @@
 // crawler that does not run scripts (most link previews) still gets them. Everything here is applied on each route change.
 
 export const SITE_NAME = 'Smoky Bros BBQ'
-export const SHARE_IMAGE = '/og-image.png'
+export const SHARE_IMAGE = '/og-image-sb.png'
 export const SHARE_IMAGE_ALT = 'The Smoky Bros BBQ SB monogram with a flame, above the words Made in Smoke'
 
 const INDEX = 'index, follow, max-image-preview:large'
