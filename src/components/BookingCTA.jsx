@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import FlameBro from './FlameBro'
+import MarkMini from './MarkMini'
 import MagneticButton from './MagneticButton'
 import Reveal from './Reveal'
 import { ExitSign } from './RoadSign'
@@ -15,7 +15,7 @@ export default function BookingCTA({ title = 'Your event, our fire' }) {
       <Smoke tone="dark" plumes={4} wisps={4} />
       <Scallop />
       <Reveal className="relative mx-auto max-w-3xl">
-        <FlameBro alive className="mx-auto mb-6 h-36 w-auto" />
+        <MarkMini className="mx-auto mb-8 h-20 w-auto" />
         <ExitSign exit="06" className="text-white">
           Bookings open for 2027
         </ExitSign>

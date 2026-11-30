@@ -1,16 +1,17 @@
-import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
-import { useEffect, useRef } from 'react'
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useBootDone } from '../boot'
 import { SHOWCASE, SLOGAN } from '../data/site'
 import { EASE_OUT_EXPO } from '../easing'
 import { scrollToTarget } from '../lib/lenis'
-import { ITEM_AT, ITEM_WIDTH, MASCOT_HEIGHT, MASCOT_LIFT } from '../lib/wheelGeometry'
+import { ITEM_AT, ITEM_WIDTH } from '../lib/wheelGeometry'
+import markModel from '../assets/brand/models/sb-mark.glb?url'
 import BookSeal from './BookSeal'
 import FireWheel from './FireWheel'
-import FlameBro from './FlameBro'
 import MagneticButton from './MagneticButton'
-import Polaroid from './Polaroid'
+import MarkMini from './MarkMini'
+import Model3D from './Model3D'
 import Smoke from './Smoke'
 import Spotlight from './Spotlight'
 import Ticker from './Ticker'
@@ -31,15 +32,15 @@ const burn = (index, total) => {
 // The four things on the wheel. The wheel's geometry decides where each goes: centres on the rim, mirrored, all the same
 // width, with each bead level with the middle of the inner edge. So the spacing is identical on every screen.
 const SATELLITES = Object.entries(ITEM_AT).map(([key, { x, y }]) => ({ key, left: `${x.toFixed(2)}%`, top: `${y.toFixed(2)}%` }))
+const DISHES = { brisket: SHOWCASE[0], wings: SHOWCASE[1], ribs: SHOWCASE[3] }
+const DISH_NAMES = { brisket: 'Brisket', wings: 'Wings', ribs: 'Ribs' }
 
-const TICKER = ['Smoked low and slow', 'Cooked over live fire', 'Catering and street food', 'We come to you', 'Fun for all ages', 'Made in Maidenhead']
+const TICKER = ['Smoked low and slow', 'Cooked over live fire', 'Catering and street food', 'We come to you', 'Made for sharing', 'Made in Maidenhead']
 
 export default function Hero() {
   const ready = useBootDone()
   const ref = useRef(null)
 
-  // Parallax: the mascot, each photo and the headline travel at their own speed
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   // The scroll cue is for the very top of the page only: it melts away as soon as they start scrolling
   const { scrollY } = useScroll()
   const cueOpacity = useTransform(scrollY, [0, 120], [1, 0])
@@ -50,26 +51,6 @@ export default function Hero() {
     if (cueRef.current) cueRef.current.dataset.paused = y > 120 ? 'true' : 'false'
   })
   const nudge = () => ref.current?.nextElementSibling && scrollToTarget(ref.current.nextElementSibling)
-  const broY = useTransform(scrollYProgress, [0, 1], [0, -70])
-  const broScale = useTransform(scrollYProgress, [0, 1], [1, 1.12])
-  const broOpacity = useTransform(scrollYProgress, [0.2, 0.9], [1, 0])
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -120])
-  const textOpacity = useTransform(scrollYProgress, [0.15, 0.7], [1, 0])
-
-  // The mascot leans a little toward the pointer
-  const px = useMotionValue(0)
-  const py = useMotionValue(0)
-  const tiltX = useSpring(useTransform(py, [-0.5, 0.5], [5, -5]), { stiffness: 90, damping: 20, mass: 0.5 })
-  const tiltY = useSpring(useTransform(px, [-0.5, 0.5], [-7, 7]), { stiffness: 90, damping: 20, mass: 0.5 })
-
-  useEffect(() => {
-    const onMove = (event) => {
-      px.set(event.clientX / window.innerWidth - 0.5)
-      py.set(event.clientY / window.innerHeight - 0.5)
-    }
-    window.addEventListener('pointermove', onMove, { passive: true })
-    return () => window.removeEventListener('pointermove', onMove)
-  }, [px, py])
 
   const state = ready ? 'show' : 'hidden'
   const enter = (delay) => ({
@@ -81,28 +62,25 @@ export default function Hero() {
   const accentLetters = Array.from(SLOGAN.accent)
 
   return (
-    <section ref={ref} className="ember-glow relative isolate overflow-hidden bg-ink text-white">
-      <Smoke tone="dark" plumes={4} embers={12} />
-
+    <section ref={ref} className="relative isolate overflow-hidden bg-ink text-white">
+      <Smoke tone="dark" plumes={2} embers={0} />
 
       <div className="mx-auto grid max-w-7xl items-center gap-6 px-6 pb-14 pt-24 lg:min-h-[calc(100svh-3.9rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:pb-24 lg:pt-32">
         {/* Words */}
-        <motion.div className="relative z-10 text-center will-change-transform lg:text-left" style={{ y: textY, opacity: textOpacity }}>
-          <motion.p {...enter(0.1)} className="font-cond inline-flex items-center gap-4 text-sm tracking-[0.4em] text-sun md:text-base">
-            <span aria-hidden="true" className="h-px w-10 bg-sun" />
-            <span>
-              Fire on, <span className="text-white">hunger off</span>
-            </span>
+        <div className="relative z-10 text-left">
+          <motion.p {...enter(0.1)} className="inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-white/60 md:text-xs">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-flame" />
+            Slow smoked BBQ in Maidenhead
           </motion.p>
 
           <motion.h1
             aria-label={`${SLOGAN.lead} ${SLOGAN.accent}`}
-            className="mt-5 flex justify-center font-display leading-[1] lg:mt-6 lg:justify-start"
+            className="mt-6 flex font-display leading-[1]"
             variants={container}
             initial="hidden"
             animate={state}
           >
-            <span aria-hidden="true" className="-mx-2 inline-flex overflow-hidden whitespace-nowrap px-2 pb-4 pr-4 text-[2.7rem] min-[420px]:text-5xl sm:text-6xl lg:text-7xl xl:text-[5rem]">
+            <span aria-hidden="true" className="-mx-2 inline-flex overflow-hidden whitespace-nowrap px-2 pb-4 pr-4 text-[3rem] min-[420px]:text-6xl sm:text-7xl lg:text-8xl">
               {Array.from(SLOGAN.lead).map((char, index) => (
                 <motion.span key={index} variants={letter} className="inline-block">
                   {char === ' ' ? '\u00A0' : char}
@@ -117,67 +95,70 @@ export default function Hero() {
             </span>
           </motion.h1>
 
-          <motion.p {...enter(1.0)} className="font-lead mx-auto mt-6 max-w-lg text-[1.4rem] leading-[1.4] text-white/85 lg:mx-0 md:text-[1.7rem]">
-            Premium BBQ catering and street food for your event, cooked over real fire and brought to you from Maidenhead, Berkshire
+          <motion.p {...enter(0.9)} className="mt-6 max-w-md text-base leading-relaxed text-white/65 md:text-lg">
+            Premium BBQ catering and street food, cooked over real fire and brought to you
           </motion.p>
 
-          <motion.div {...enter(1.15)} className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
-            <MagneticButton>
-              <Link
-                to="/#menu"
-                className={`inline-flex items-center justify-center rounded-full bg-chili px-9 py-4 text-sm font-bold uppercase tracking-[0.2em] text-white shadow-ember transition-all duration-200 hover:-translate-y-0.5 hover:bg-flame ${ring}`}
-              >
-                View the Menu
-              </Link>
-            </MagneticButton>
+          <motion.div {...enter(1.05)} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
             <MagneticButton>
               <Link
                 to="/book"
-                className={`inline-flex items-center justify-center rounded-full border border-white/30 px-9 py-4 text-sm font-bold uppercase tracking-[0.2em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-ink ${ring}`}
+                className={`inline-flex items-center justify-center rounded-full bg-chili px-8 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-flame ${ring}`}
               >
                 Book the Bros
               </Link>
             </MagneticButton>
+            <Link to="/#menu" className={`group inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-white ${ring}`}>
+              View the menu
+              <span aria-hidden="true" className="h-px w-8 bg-current transition-all duration-300 group-hover:w-12" />
+            </Link>
           </motion.div>
-        </motion.div>
+        </div>
 
-        {/* The stage: a square, so the wheel is a true circle, with the flame bro at its centre and four things on its rim */}
+        {/* The stage: a square, so the wheel is a true circle, with the SB turning in 3D at its centre and four things on its rim */}
         <div className="relative order-first mx-auto aspect-square w-full max-w-[22rem] sm:max-w-md lg:order-none md:max-w-[34rem]">
           <FireWheel />
 
-          <motion.div className="absolute inset-0 z-20 flex items-center justify-center" style={{ y: broY, scale: broScale, opacity: broOpacity }}>
+          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
             <motion.div
-              className="relative"
-              style={{ height: `${MASCOT_HEIGHT}%`, top: `-${MASCOT_LIFT}%`, rotateX: tiltX, rotateY: tiltY, transformPerspective: 900 }}
-              initial={{ opacity: 0, scale: 0.8, y: 30 }}
-              animate={ready ? { opacity: 1, scale: 1, y: 0 } : undefined}
+              className="aspect-square w-[36%]"
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={ready ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 1.1, ease: EASE_OUT_EXPO, delay: 0.3 }}
             >
-              <FlameBro alive className="h-full w-auto" />
+              <Model3D
+                src={markModel}
+                alt="The Smoky Bros SB monogram, swaying in 3D"
+                className="h-full w-full"
+                fallback={<MarkMini title="Smoky Bros BBQ" className="h-full w-full" />}
+                sway={34}
+                orbit="0deg 84deg auto"
+                fov="22deg"
+                exposure={1.25}
+              />
             </motion.div>
-          </motion.div>
+          </div>
 
           {SATELLITES.map((item, index) => (
             <div key={item.key} className="absolute z-30 -translate-x-1/2 -translate-y-1/2" style={{ left: item.left, top: item.top, width: `${ITEM_WIDTH}%` }}>
               <motion.div
-                initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                initial={{ opacity: 0, scale: 0.9, y: 16 }}
                 animate={ready ? { opacity: 1, scale: 1, y: 0 } : undefined}
                 transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.7 + index * 0.15 }}
               >
-                {item.key === 'brisket' && (
-                  <Link to="/#menu" aria-label="See the menu, brisket" className={`block w-full ${ring}`}>
-                    <Polaroid src={SHOWCASE[0].image} alt={SHOWCASE[0].alt} caption="Brisket" priority imgClassName="aspect-[4/3]" className="!pb-8 transition-transform duration-300 hover:-translate-y-1" />
-                  </Link>
-                )}
-                {item.key === 'wings' && (
-                  <Link to="/#menu" aria-label="See the menu, wings" className={`block w-full ${ring}`}>
-                    <Polaroid src={SHOWCASE[1].image} alt={SHOWCASE[1].alt} caption="Wings" priority imgClassName="aspect-[4/3]" className="!pb-8 transition-transform duration-300 hover:-translate-y-1" />
-                  </Link>
-                )}
-                {item.key === 'seal' && <BookSeal className="aspect-square w-full" />}
-                {item.key === 'ribs' && (
-                  <Link to="/#menu" aria-label="See the menu, ribs" className={`block w-full ${ring}`}>
-                    <Polaroid src={SHOWCASE[3].image} alt={SHOWCASE[3].alt} caption="Ribs" priority imgClassName="aspect-[4/3]" className="!pb-8 transition-transform duration-300 hover:-translate-y-1" />
+                {item.key === 'seal' ? (
+                  <BookSeal className="aspect-square w-full" />
+                ) : (
+                  <Link to="/#menu" aria-label={`See the menu, ${DISH_NAMES[item.key]}`} className={`group/card relative block aspect-[7/8] w-full overflow-hidden rounded-xl border border-white/15 bg-charcoal transition-colors duration-500 hover:border-gold/70 ${ring}`}>
+                    <img
+                      src={DISHES[item.key].image}
+                      alt={DISHES[item.key].alt}
+                      loading="eager"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out [filter:saturate(1.06)_contrast(1.04)] group-hover/card:scale-[1.06]"
+                    />
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                    <span className="font-cond absolute inset-x-0 bottom-2 text-center text-[0.6rem] leading-none tracking-[0.3em] text-white/90 sm:text-xs">{DISH_NAMES[item.key]}</span>
                   </Link>
                 )}
               </motion.div>

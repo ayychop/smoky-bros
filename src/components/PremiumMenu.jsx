@@ -11,7 +11,6 @@ import bottleModel from '../assets/brand/models/sauce-bottle.glb?url'
 import Model3D from './Model3D'
 import SauceBottle from './SauceBottle'
 import Scallop from './Scallop'
-import FlameBro from './FlameBro'
 import Smoke from './Smoke'
 import usePauseOffscreen from '../lib/usePauseOffscreen'
 
@@ -198,14 +197,10 @@ export default function PremiumMenu() {
             The Menu
           </ExitSign>
           <h2 className="mt-4 max-w-xl font-display text-5xl leading-[1.02] text-white [text-wrap:balance] md:text-7xl">Come hungry, leave happy</h2>
-          <p className="font-marker mt-5 text-base text-sun md:text-lg">Every plate cooked over real fire, for every age</p>
-          <div className="pointer-events-none absolute bottom-0 right-0 hidden items-end gap-3 md:flex lg:right-8">
-            <p className="font-cond relative mb-14 max-w-[13rem] rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs leading-snug tracking-[0.14em] text-white/85 backdrop-blur">
-              Allergies or dietary needs? Tell us and we will cook around you
-              <span aria-hidden="true" className="absolute -right-1.5 bottom-3 h-3 w-3 rotate-45 border-r border-t border-white/15 bg-[#1b100c]" />
-            </p>
-            <FlameBro className="h-40 w-auto lg:h-48" />
-          </div>
+          <p className="font-marker mt-5 text-base text-sun md:text-lg">Every plate cooked over real fire</p>
+          <p className="absolute bottom-1 right-0 hidden max-w-[15rem] border-l border-white/15 pl-5 text-sm leading-relaxed text-white/55 md:block lg:right-8">
+            Allergies or dietary needs? Tell us and we will cook around you
+          </p>
         </motion.div>
 
         <div className="grid gap-6 md:auto-rows-[15rem] md:grid-cols-6 lg:auto-rows-[17rem]">

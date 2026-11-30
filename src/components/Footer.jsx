@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../data/site'
-import Logo from './Logo'
+import { Lockup } from './MarkMini'
 import Smoke from './Smoke'
 import MagneticButton from './MagneticButton'
 import { RoadLine } from './RoadSign'
@@ -14,7 +14,7 @@ export default function Footer() {
       <RoadLine />
       <div className="px-6 pb-16 pt-12">
       <div className="relative z-10">
-        <Logo className="mx-auto mb-6 h-28 w-28" />
+        <Lockup className="mx-auto mb-8 h-36 w-auto" />
         <p className="font-marker balance-track text-base text-sun">Based in Maidenhead, Berkshire, UK</p>
         <p className="mt-2 text-sm text-white/60">DM for private catering enquiries and partnerships</p>
         <nav aria-label="Footer" className="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">

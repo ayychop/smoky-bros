@@ -5,8 +5,7 @@ import { Link } from 'react-router-dom'
 import { EASE_OUT_EXPO } from '../easing'
 import { scrollToTarget } from '../lib/lenis'
 import useNoIndex from '../lib/useNoIndex'
-import FlameBro from './FlameBro'
-import Logo from './Logo'
+import MarkMini, { Lockup } from './MarkMini'
 import BrandKit from './brand/BrandKit'
 import ProductSystem from './brand/ProductSystem'
 import RangeTheatre from './brand/RangeTheatre'
@@ -33,15 +32,24 @@ const DIRECTION = [
 ]
 
 const GUIDELINES = [
-  { title: 'Give it room', copy: 'Keep clear space around the logo, at least the height of the flame on every side' },
-  { title: 'Keep it legible', copy: 'The main logo never runs smaller than 64 pixels tall, below that use the flame bro' },
+  { title: 'Give it room', copy: 'Keep clear space around the logo, at least the height of the S on every side' },
+  { title: 'Keep it legible', copy: 'The full logo never runs smaller than 32 pixels tall, below that use the SB on its own' },
   { title: 'Right ground only', copy: 'Place it on Deep Charcoal or Warm Ash, never on busy photography' },
   { title: 'Never distort', copy: 'No stretching, rotating, recolouring or added effects, the logo stays as drawn' },
 ]
 
+function MainLockup({ className }) {
+  return <Lockup className={className} />
+}
+
+function Wordmark({ className }) {
+  return <Lockup variant="word" className={className} title="Smoky Bros BBQ" />
+}
+
 const MARKS = [
-  { id: 'main', numeral: 'I', name: 'The Main Logo', note: 'The badge, for the trailer, the menu board and anywhere we sign our name', Mark: Logo, markClass: 'h-full w-full' },
-  { id: 'second', numeral: 'II', name: 'The Second Logo', note: 'The flame bro, for the playful moments, the socials and the stickers', Mark: FlameBro, markClass: 'h-[80%] w-auto' },
+  { id: 'main', numeral: 'I', name: 'Smoky Bros BBQ', note: 'The full logo, for the trailer, the menu board and anywhere we sign our name', Mark: MainLockup, markClass: 'h-auto w-52' },
+  { id: 'second', numeral: 'II', name: 'The SB', note: 'The monogram on its own, for the socials, the packaging, the caps and anywhere small', Mark: MarkMini, markClass: 'h-[48%] w-auto' },
+  { id: 'third', numeral: 'III', name: 'The Wordmark', note: 'The name without the monogram, for menus, receipts and quiet corners', Mark: Wordmark, markClass: 'h-auto w-52' },
 ]
 
 const COLOURS = [
@@ -238,8 +246,8 @@ export default function BrandBoard() {
       </Slide>
 
       {/* The logos */}
-      <Slide id="marks" eyebrow="The marks" title="Two ways to wear the fire">
-        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+      <Slide id="marks" eyebrow="The marks" title="Three ways to wear the fire">
+        <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
           {MARKS.map(({ id, numeral, name, note, Mark, markClass }, index) => (
             <motion.figure
               key={id}
@@ -247,7 +255,7 @@ export default function BrandBoard() {
               transition={{ ...reveal.transition, delay: index * 0.12 }}
               className="group flex flex-col items-center rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] px-8 pb-10 pt-12 text-center transition-colors duration-500 hover:border-[#FFB703]/40"
             >
-              <div className="relative flex h-64 w-64 items-center justify-center md:h-72 md:w-72">
+              <div className="relative flex h-56 w-56 items-center justify-center md:h-60 md:w-60">
                 <div aria-hidden="true" className="absolute inset-0 rounded-full bg-[#C8360A]/25 opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-100" />
                 <Mark className={`relative transition-transform duration-700 ease-out group-hover:scale-105 ${markClass}`} />
               </div>
@@ -311,17 +319,17 @@ export default function BrandBoard() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <Guideline index={0} {...GUIDELINES[0]}>
             <div className="border border-dashed border-[#FFB703]/50 p-5">
-              <Logo className="h-24 w-24" />
+              <MarkMini className="h-24 w-auto" />
             </div>
           </Guideline>
           <Guideline index={1} {...GUIDELINES[1]}>
-            <div className="flex items-end gap-8">
+            <div className="flex items-end gap-6">
               <figure className="flex flex-col items-center gap-3">
-                <Logo className="h-16 w-16" />
-                <figcaption className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/50">64 px</figcaption>
+                <Lockup variant="row" className="h-8 w-auto" />
+                <figcaption className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/50">32 px</figcaption>
               </figure>
               <figure className="flex flex-col items-center gap-3">
-                <FlameBro className="h-9 w-auto" />
+                <MarkMini className="h-5 w-auto" />
                 <figcaption className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/50">Smaller</figcaption>
               </figure>
             </div>
@@ -329,16 +337,16 @@ export default function BrandBoard() {
           <Guideline index={2} {...GUIDELINES[2]}>
             <div className="flex h-full w-full">
               <div className="flex w-1/2 items-center justify-center bg-[#050505]">
-                <Logo className="h-20 w-20" />
+                <MarkMini className="h-20 w-auto" />
               </div>
               <div className="flex w-1/2 items-center justify-center bg-[#F5F5F5]">
-                <Logo className="h-20 w-20" />
+                <MarkMini tone="light" className="h-20 w-auto" />
               </div>
             </div>
           </Guideline>
           <Guideline index={3} {...GUIDELINES[3]}>
             <div className="relative">
-              <Logo className="h-24 w-24 origin-center scale-x-[1.45] opacity-40" />
+              <MarkMini className="h-24 w-auto origin-center scale-x-[1.45] opacity-40" />
               <span aria-hidden="true" className="absolute left-1/2 top-1/2 block h-px w-[150%] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-[#C8360A]" />
             </div>
           </Guideline>

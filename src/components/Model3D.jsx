@@ -21,6 +21,7 @@ export default function Model3D({
   shadow = 0,
   drag = false,
   lockTilt = false,
+  sway = 0,
 }) {
   const wrap = useRef(null)
   const model = useRef(null)
@@ -67,6 +68,20 @@ export default function Model3D({
     }
   }, [showViewer])
 
+  // A slow sway side to side instead of a full turn: a flat, thin-edged shape reads best face on
+  useEffect(() => {
+    const element = model.current
+    if (!sway || !showViewer || !element || still) return undefined
+    let frame = 0
+    const start = performance.now()
+    const tick = (now) => {
+      if (!document.hidden) element.cameraOrbit = `${(sway * Math.sin((now - start) / 1700)).toFixed(2)}deg 84deg auto`
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [sway, showViewer, still])
+
   const attributes = {
     src,
     alt,
@@ -80,7 +95,8 @@ export default function Model3D({
     'disable-pan': '',
     'rotation-per-second': speed,
     'auto-rotate-delay': 0,
-    ...(spin && !still ? { 'auto-rotate': '' } : {}),
+    ...(spin && !sway && !still ? { 'auto-rotate': '' } : {}),
+    ...(sway ? { 'interpolation-decay': 60 } : {}),
     ...(drag ? { 'camera-controls': '' } : {}),
     // Spin freely around the bottle, but keep it upright
     ...(drag && lockTilt ? { 'min-camera-orbit': 'auto 70deg auto', 'max-camera-orbit': 'auto 98deg auto' } : {}),

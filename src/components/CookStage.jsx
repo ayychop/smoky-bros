@@ -1,12 +1,11 @@
 import { motion } from 'framer-motion'
 import { EASE_OUT_EXPO } from '../easing'
 import DryIce from './DryIce'
-import BadgeSmoke from './BadgeSmoke'
-import Logo from './Logo'
+import MarkMini from './MarkMini'
 import { MileMarker } from './RoadSign'
 import Smoke from './Smoke'
 
-// The second page. Right after the hero it gives the brand one full screen to itself: the badge,
+// The second page. Right after the hero it gives the brand one full screen to itself: the mark,
 // the call to cook, and a road sign pointing the visitor on to everything below.
 export default function CookStage() {
   return (
@@ -22,28 +21,17 @@ export default function CookStage() {
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 1.1, ease: EASE_OUT_EXPO }}
       >
-        <div className="relative isolate mx-auto h-52 w-52 sm:h-64 sm:w-64">
-          <BadgeSmoke />
-          <Logo alive className="relative z-10 h-full w-full" />
-        </div>
+        <MarkMini title="Smoky Bros BBQ" className="mx-auto h-32 w-auto sm:h-40" />
       </motion.div>
 
       <motion.h2
-        className="relative mt-8 inline-block font-display text-[16vw] leading-[0.9] md:text-[8.5rem]"
-        initial="rest"
-        whileHover="hot"
+        className="relative mt-10 font-display text-[15vw] leading-[0.95] text-white md:text-[8rem]"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 1, delay: 0.1, ease: EASE_OUT_EXPO }}
       >
-        <span className="block text-transparent" style={{ WebkitTextStroke: '2px #FFB703' }}>
-          LET&apos;S COOK
-        </span>
-        <motion.span
-          aria-hidden="true"
-          className="absolute inset-0 block text-sun"
-          variants={{ rest: { opacity: 0 }, hot: { opacity: 1 } }}
-          transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-        >
-          LET&apos;S COOK
-        </motion.span>
+        Let&apos;s cook
       </motion.h2>
 
       <motion.div

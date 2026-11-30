@@ -6,7 +6,6 @@ import { EVENT_TYPES } from '../data/site'
 import { EASE_OUT_EXPO } from '../easing'
 import { TODAY, toISO } from '../lib/dates'
 import { makeReference } from '../lib/reference'
-import FlameBro from './FlameBro'
 import MagneticButton from './MagneticButton'
 import { ExitSign } from './RoadSign'
 import Scallop from './Scallop'
@@ -80,7 +79,6 @@ export default function BookingSection() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 1.1, delay: 0.1, ease: EASE_OUT_EXPO }}
         >
-          <FlameBro alive className="pointer-events-none absolute -top-[6.2rem] right-6 z-10 h-28 w-auto md:-top-[7.2rem] md:right-10 md:h-32" glow={false} />
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-to-r from-chili via-sun to-chili" />
 
           {sent ? (

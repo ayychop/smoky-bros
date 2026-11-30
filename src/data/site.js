@@ -95,7 +95,7 @@ export const BRO_CODE = [
   { index: 'One', Icon: Flame, title: 'Low and slow, always', copy: 'Good smoke takes the time it takes, we never rush the fire and you will taste why' },
   { index: 'Two', Icon: Utensils, title: 'Nobody leaves hungry', copy: 'Seconds are practically mandatory, and we plan the portions so everyone goes home happy' },
   { index: 'Three', Icon: Droplets, title: 'The sauce is shared', copy: 'Pass it down the table, dip everything and never ask who made the last of it' },
-  { index: 'Four', Icon: Users, title: 'Everyone is welcome at the fire', copy: 'Big kids, little kids and grown ups all get a seat, strangers turn into friends around good food' },
+  { index: 'Four', Icon: Users, title: 'Everyone is welcome at the fire', copy: 'There is always a seat for you, and strangers turn into friends around good food' },
 ]
 
 export const EVENT_TYPES = [

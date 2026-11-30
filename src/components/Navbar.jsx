@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useBootDone } from '../boot'
 import { EASE_OUT_EXPO } from '../easing'
-import Logo from './Logo'
+import MarkMini from './MarkMini'
 import Smoke from './Smoke'
 import MagneticButton from './MagneticButton'
 import { BasketButton } from './shop/CartDrawer'
@@ -84,24 +84,10 @@ export default function Navbar() {
         transition={{ duration: 0.7, delay: ready && !hidden ? 0.2 : 0, ease: EASE_OUT_EXPO }}
       >
         <Link to="/" aria-label="Smoky Bros BBQ, home" className={`group flex shrink-0 items-center gap-1.5 sm:gap-2 ${focusRing}`}>
-          {/* The badge with a slow gleam that crosses it every few seconds, like light catching polished metal */}
-          <span className="relative -my-2 block h-12 w-12 shrink-0 min-[400px]:h-14 min-[400px]:w-14 transition-transform duration-300 group-hover:scale-105 sm:-my-3 sm:h-16 sm:w-16">
-            <Logo className="h-full w-full" />
-            <span aria-hidden="true" className="pointer-events-none absolute inset-[3.5%] overflow-hidden rounded-full">
-              <span className="nav-gleam absolute inset-y-0 -left-1/2 w-1/2" />
-            </span>
-            <span aria-hidden="true" className="nav-gleam-ring pointer-events-none absolute inset-[2%] rounded-full" />
-          </span>
+          <MarkMini className="h-6 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-7" />
           <span className="flex flex-col leading-none">
-            <span className="whitespace-nowrap font-display text-[0.72rem] font-semibold tracking-[0.14em] text-white transition-colors min-[380px]:text-[0.8rem] min-[380px]:tracking-[0.2em] duration-300 group-hover:text-sun min-[400px]:text-[0.95rem] md:text-[0.95rem] lg:text-[1.2rem] lg:tracking-[0.24em]">SMOKY BROS</span>
-            <span className="font-cond mt-1.5 flex items-center gap-2 whitespace-nowrap text-[0.58rem] font-semibold tracking-[0.5em] text-sun min-[400px]:text-[0.62rem] lg:text-[0.7rem]">
-              <span aria-hidden="true" className="h-px w-3 bg-sun/70 lg:w-4" />
-              BBQ
-              <span className="hidden items-center gap-2 sm:flex md:hidden lg:flex">
-                <span aria-hidden="true" className="h-[3px] w-[3px] rotate-45 bg-sun/70" />
-                MAIDENHEAD
-              </span>
-            </span>
+            <span className="whitespace-nowrap font-display text-[0.85rem] font-semibold uppercase tracking-[0.17em] text-white transition-colors duration-300 group-hover:text-sun sm:text-[0.95rem] lg:text-[1.05rem]">Smoky Bros</span>
+            <span className="mt-1.5 whitespace-nowrap font-sans text-[0.5rem] font-semibold uppercase tracking-[0.6em] text-sun sm:text-[0.55rem]">BBQ</span>
           </span>
         </Link>
 

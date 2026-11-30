@@ -239,6 +239,27 @@ button:not(:disabled):active {
   animation: smokeRise 20s ease-out infinite;
 }
 
+/* The ember lines behind the sections drift a few pixels, slowly, like smoke in still air */
+@keyframes flowDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -48px, 0);
+  }
+}
+
+.flow-lines {
+  animation: flowDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-lines {
+    animation: none;
+  }
+}
+
 @keyframes wispRise {
   0% {
     transform: translate3d(0, 30%, 0);
@@ -613,6 +634,28 @@ p, li { text-wrap: pretty; }
   animation: wheelBead 4.4s ease-in-out infinite;
 }
 
+/* A short streak of light runs out along a spoke, reaching the bead as it lights */
+@keyframes wheelStreak {
+  0% {
+    stroke-dashoffset: 0.14;
+    opacity: 1;
+  }
+  22% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  23%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+.wheel-streak {
+  opacity: 0;
+  animation: wheelStreak 4.4s linear infinite;
+}
+
 /* The scroll cue on the home page */
 @keyframes cueBob {
   0%,
@@ -654,7 +697,8 @@ p, li { text-wrap: pretty; }
   .badge-ember,
   .cue-bob,
   .cue-sweep,
-  .wheel-bead {
+  .wheel-bead,
+  .wheel-streak {
     animation: none;
   }
 

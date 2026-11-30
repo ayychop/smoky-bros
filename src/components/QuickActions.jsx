@@ -16,7 +16,7 @@ const ACTIONS = [
   {
     who: 'Private',
     label: 'Private Catering',
-    note: 'Weddings, birthdays and garden parties, for every age',
+    note: 'Weddings, birthdays and garden parties',
     cta: 'Plan your day',
     to: '/services#private-catering',
     image: SHOWCASE[3].image,

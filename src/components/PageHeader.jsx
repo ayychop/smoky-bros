@@ -1,22 +1,12 @@
 import { motion } from 'framer-motion'
 import { EASE_OUT_EXPO } from '../easing'
-import FlameBro from './FlameBro'
 import Smoke from './Smoke'
 
-// A dark banner that opens every inner page: ember glow, drifting smoke and the flame bro looking on
-export default function PageHeader({ eyebrow, title, copy, hint }) {
+// A dark banner that opens every inner page: ember glow, drifting smoke
+export default function PageHeader({ eyebrow, title, copy }) {
   return (
     <header className="ember-glow relative isolate overflow-hidden bg-ink px-6 pb-20 pt-32 text-center text-white md:pb-24 md:pt-36">
       <Smoke tone="dark" plumes={3} wisps={3} />
-      <div className="pointer-events-none absolute -bottom-2 right-[5%] hidden items-end gap-3 lg:flex">
-        {hint && (
-          <p className="font-cond relative mb-16 max-w-[11rem] rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-left text-xs leading-snug tracking-[0.14em] text-white/85 backdrop-blur">
-            {hint}
-            <span aria-hidden="true" className="absolute -right-1.5 bottom-3 h-3 w-3 rotate-45 border-r border-t border-white/15 bg-[#1b100c]" />
-          </p>
-        )}
-        <FlameBro alive className="h-44 w-auto" />
-      </div>
       <motion.p
         className="font-cond relative inline-flex items-center gap-4 text-sm tracking-[0.4em] text-sun"
         initial={{ opacity: 0, y: 16 }}

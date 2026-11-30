@@ -2,18 +2,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect } from 'react'
 import { BOOT_PLAYS, BOOT_WIPE_AT, BOOT_WIPE_FOR, finishBoot, useBootDone } from '../boot'
 import { EASE_IN_OUT_EXPO, EASE_OUT_EXPO } from '../easing'
-import BadgeSmoke from './BadgeSmoke'
-import Logo from './Logo'
+import { Lockup } from './MarkMini'
 import Smoke from './Smoke'
 
-// Embers thrown off where the badge lands. Fixed values, so every load looks the same.
-const BURST = Array.from({ length: 16 }, (_, i) => {
-  const angle = (i / 16) * Math.PI * 2 + (i % 2) * 0.18
-  const distance = 150 + (i % 4) * 40
-  return { x: Math.cos(angle) * distance, y: Math.sin(angle) * distance * 0.8, size: 8 + (i % 3) * 4, color: i % 2 ? '#C8360A' : '#FFB703' }
-})
-
-// Once per session: a sunburst swells, the badge pops in piece by piece, the tagline arrives
+// Once per session: a warm light swells, the mark rises, the name arrives
 // and a clip wipe lifts to reveal the site.
 export default function BootLoader() {
   const done = useBootDone()
@@ -64,38 +56,14 @@ export default function BootLoader() {
           <Smoke tone="dark" plumes={4} wisps={4} />
 
           <div className="relative flex flex-col items-center">
-            {BURST.map((spark, index) => (
-              <motion.span
-                key={index}
-                aria-hidden="true"
-                className="absolute left-1/2 top-[40%] block rounded-full"
-                style={{ width: spark.size, height: spark.size, background: spark.color }}
-                initial={{ x: 0, y: 0, opacity: 0, scale: 0.4 }}
-                animate={{ x: spark.x, y: spark.y, opacity: [0, 1, 0], scale: 1 }}
-                transition={{ duration: 1.2, delay: 1, ease: EASE_OUT_EXPO }}
-              />
-            ))}
-
-            {/* The same living badge as the hero: flickering flame, floating embers and curling smoke */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.7, y: 24 }}
+              initial={{ opacity: 0, scale: 0.9, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1.2, ease: EASE_OUT_EXPO, delay: 0.3 }}
             >
-              <div className="relative isolate h-60 w-60 sm:h-80 sm:w-80 md:h-[24rem] md:w-[24rem]">
-                <BadgeSmoke />
-                <Logo alive className="relative z-10 h-full w-full" />
-              </div>
+              <Lockup className="h-56 w-auto sm:h-72" />
             </motion.div>
 
-            <motion.p
-              className="font-cond mt-10 pl-[0.4em] text-center text-sm tracking-[0.4em] text-white/70 sm:text-base"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 1.9, ease: EASE_OUT_EXPO }}
-            >
-              LOW AND SLOW READY TO GO
-            </motion.p>
           </div>
 
           <p className="absolute bottom-8 font-marker text-xs text-white/35">Tap to skip</p>

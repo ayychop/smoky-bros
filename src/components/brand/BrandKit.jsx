@@ -7,17 +7,18 @@ import { EASE_OUT_EXPO } from '../../easing'
 const BASE = `${import.meta.env.BASE_URL}brand-kit/`
 
 const KIT = [
-  { name: 'The Main Logo', note: 'The badge', preview: 'Smoky-Bros-Main-Logo.png', plate: 'dark', files: [['SVG', 'Smoky-Bros-Main-Logo.svg'], ['PNG', 'Smoky-Bros-Main-Logo.png']] },
-  { name: 'The Second Logo', note: 'The flame bro', preview: 'Smoky-Bros-Flame-Bro.png', plate: 'light', files: [['SVG', 'Smoky-Bros-Flame-Bro.svg'], ['PNG', 'Smoky-Bros-Flame-Bro.png']] },
-  { name: 'The Sticker', note: 'The flame bro with its outline', preview: 'Smoky-Bros-Flame-Bro-Sticker.png', plate: 'light', files: [['SVG', 'Smoky-Bros-Flame-Bro-Sticker.svg'], ['PNG', 'Smoky-Bros-Flame-Bro-Sticker.png']] },
-  { name: 'App icon and favicon', note: 'For the browser tab and the home screen', preview: 'Smoky-Bros-App-Icon-512.png', plate: 'dark', files: [['512 px', 'Smoky-Bros-App-Icon-512.png'], ['192 px', 'Smoky-Bros-App-Icon-192.png'], ['Apple touch', 'Smoky-Bros-Apple-Touch-Icon.png'], ['SVG', 'Smoky-Bros-Favicon.svg'], ['ICO', 'Smoky-Bros-Favicon.ico']] },
+  { name: 'Logo One, Smoky Bros BBQ', note: 'The full logo, for dark and light grounds', preview: 'Smoky-Bros-Main-Logo.png', plate: 'dark', files: [['SVG on dark', 'Smoky-Bros-Main-Logo.svg'], ['PNG on dark', 'Smoky-Bros-Main-Logo.png'], ['SVG on light', 'Smoky-Bros-Main-Logo-Dark.svg'], ['PNG on light', 'Smoky-Bros-Main-Logo-Dark.png']] },
+  { name: 'Logo One, Wide', note: 'Smoky Bros BBQ laid flat, for headers, packaging and signs', preview: 'Smoky-Bros-Wide-Logo.png', plate: 'dark', files: [['SVG on dark', 'Smoky-Bros-Wide-Logo.svg'], ['PNG on dark', 'Smoky-Bros-Wide-Logo.png'], ['SVG on light', 'Smoky-Bros-Wide-Logo-Dark.svg'], ['PNG on light', 'Smoky-Bros-Wide-Logo-Dark.png']] },
+  { name: 'Logo Two, The SB', note: 'The S passes behind the B in thick and thin strokes, for hats, patches and packaging, with 3D files ready for motion', preview: 'Smoky-Bros-Mark-Dark.png', plate: 'light', files: [['SVG on dark', 'Smoky-Bros-Mark.svg'], ['PNG on dark', 'Smoky-Bros-Mark.png'], ['SVG on light', 'Smoky-Bros-Mark-Dark.svg'], ['PNG on light', 'Smoky-Bros-Mark-Dark.png'], ['3D OBJ', 'Smoky-Bros-Mark-3D.obj'], ['3D STL', 'Smoky-Bros-Mark-3D.stl'], ['Flat SVG', 'Smoky-Bros-Mark-3D.svg']] },
+  { name: 'Logo Three, The Wordmark', note: 'The name without the monogram, for menus, receipts and quiet corners', preview: 'Smoky-Bros-Wordmark.png', plate: 'dark', files: [['SVG on dark', 'Smoky-Bros-Wordmark.svg'], ['PNG on dark', 'Smoky-Bros-Wordmark.png'], ['SVG on light', 'Smoky-Bros-Wordmark-Dark.svg'], ['PNG on light', 'Smoky-Bros-Wordmark-Dark.png']] },
   { name: 'Share image', note: 'What shows when the link is shared', preview: 'Smoky-Bros-Share-Image.png', plate: 'contain', span: 'md:col-span-2', files: [['PNG', 'Smoky-Bros-Share-Image.png']] },
-  { name: 'The Palette', note: 'Every colour, with its values', preview: 'Smoky-Bros-Brand-Palette.png', plate: 'contain', span: 'md:col-span-2 lg:col-span-3', files: [['PNG', 'Smoky-Bros-Brand-Palette.png']] },
+  { name: 'App icon and favicon', note: 'For the browser tab and the home screen', preview: 'Smoky-Bros-App-Icon-512.png', plate: 'dark', files: [['512 px', 'Smoky-Bros-App-Icon-512.png'], ['192 px', 'Smoky-Bros-App-Icon-192.png'], ['Apple touch', 'Smoky-Bros-Apple-Touch-Icon.png'], ['SVG', 'Smoky-Bros-Favicon.svg'], ['ICO', 'Smoky-Bros-Favicon.ico']] },
+  { name: 'The Palette', note: 'Every colour, with its values', preview: 'Smoky-Bros-Brand-Palette.png', plate: 'contain', span: 'md:col-span-2', files: [['PNG', 'Smoky-Bros-Brand-Palette.png']] },
 ]
 
 const PLATE = {
   dark: 'bg-[#0C0908] p-8',
-  light: 'bg-[#EDEBE6] p-8',
+  light: 'bg-[#EDEBE6] p-14',
   contain: 'bg-[#0C0908] p-4 md:h-80',
   cover: 'bg-[#0C0908]',
 }
