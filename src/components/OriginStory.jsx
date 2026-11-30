@@ -2,8 +2,9 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { IMAGES, SHOWCASE } from '../data/site'
+import { IMAGES, INSTAGRAM_HANDLE, INSTAGRAM_URL, SHOWCASE } from '../data/site'
 import { EASE_OUT_EXPO } from '../easing'
+import InstagramIcon from './InstagramIcon'
 import Polaroid from './Polaroid'
 import { ExitSign } from './RoadSign'
 import Burst from './Burst'
@@ -85,15 +86,29 @@ export default function OriginStory() {
             We grew up around the fire, watching our parents, true BBQ veterans, keep a table full of friends and family, Smoky Bros BBQ
             is that heritage, brought on the road to yours
           </motion.p>
-          <motion.div whileTap={{ scale: 0.95 }} className="mt-8 inline-block">
-            <Link
-              to="/services"
-              className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-chili focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
-            >
-              Explore our services
-              <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </motion.div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div whileTap={{ scale: 0.95 }}>
+              <Link
+                to="/services"
+                className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-chili focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
+              >
+                Explore our services
+                <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </motion.div>
+            <motion.div whileTap={{ scale: 0.95 }}>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Smoky Bros BBQ on Instagram, ${INSTAGRAM_HANDLE}`}
+                className="inline-flex items-center gap-3 rounded-full border border-ink/25 px-7 py-4 text-xs font-bold uppercase tracking-[0.2em] text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-chili hover:text-chili focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
+              >
+                <InstagramIcon />
+                {INSTAGRAM_HANDLE}
+              </a>
+            </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
